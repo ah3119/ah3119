@@ -6,6 +6,6 @@ android/.idea/
 android/local.properties
 *.iml
 android/app/src/main/assets/index.html
-MonFrancais.apk
+/MonFrancais.apk
 # Clé de signature : ne JAMAIS la publier (le dépôt est public)
 android/keystore/

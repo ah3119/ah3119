@@ -6,6 +6,7 @@ on:
     paths:
       - 'papa-app/web/**'
       - 'papa-app/android/**'
+      - 'papa-app/.gitignore'
       - '.github/workflows/papa-apk.yml'
   workflow_dispatch:
 
