@@ -15,6 +15,8 @@ Elle fonctionne **sans Internet** : la voix est celle du téléphone, les police
 
 ## Ce soir : fabriquer l'APK sur le PC
 
+0. **Dézipper le dossier** de préférence dans `C:\PapaApp` : un chemin court, sans espace ni accent,
+   évite les erreurs de Gradle sous Windows.
 1. **Installer Android Studio** (gratuit) : https://developer.android.com/studio
    Au premier lancement, laisser l'assistant faire l'installation **Standard** jusqu'au bout
    (il télécharge le SDK Android, plusieurs Go : prévoir 20 à 40 minutes).
