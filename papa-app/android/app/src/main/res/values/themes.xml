@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MonFrancais" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/bleu</item>
+        <item name="android:colorPrimaryDark">@color/bleu</item>
+        <item name="android:colorAccent">@color/rouge</item>
+        <item name="android:statusBarColor">@color/bleu</item>
+        <item name="android:navigationBarColor">@color/bleu</item>
+        <item name="android:windowBackground">@color/blanc</item>
+    </style>
+</resources>

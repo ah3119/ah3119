@@ -1,0 +1,65 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Clé de signature locale (créée par construire-apk.bat / .sh, jamais publiée).
+// Sans elle, l'APK est signé avec la clé de debug de la machine.
+def keyProps = new Properties()
+def keyPropsFile = rootProject.file('keystore/keystore.properties')
+if (keyPropsFile.exists()) {
+    keyPropsFile.withInputStream { keyProps.load(it) }
+}
+
+android {
+    namespace 'fr.famille.monfrancais'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'fr.famille.monfrancais'
+        minSdk 21
+        targetSdk 34
+        // Numéro de version = date et heure de construction (AAMMJJHH) : chaque APK remplace le précédent.
+        versionCode Integer.parseInt(new java.text.SimpleDateFormat('yyMMddHH').format(new Date()))
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        famille {
+            if (keyPropsFile.exists()) {
+                storeFile rootProject.file('keystore/' + keyProps['storeFile'])
+                storePassword keyProps['storePassword']
+                keyAlias keyProps['keyAlias']
+                keyPassword keyProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keyPropsFile.exists() ? signingConfigs.famille : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+// Copie la page web (../../web/index.html) dans l'appli, avec les polices locales
+// à la place de Google Fonts : l'appli marche sans Internet.
+tasks.register('syncWeb') {
+    doLast {
+        def src = rootProject.file('../web/index.html').getText('UTF-8')
+        def out = src.replaceAll(/(?s)<!--fonts-->.*?<!--\/fonts-->/, '<link rel="stylesheet" href="fonts/fonts.css">')
+        if (out == src) throw new GradleException('Marqueur <!--fonts--> introuvable dans web/index.html')
+        file('src/main/assets/index.html').write(out, 'UTF-8')
+    }
+}
+tasks.named('preBuild') { dependsOn 'syncWeb' }

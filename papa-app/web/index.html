@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Papa App</title>
 <meta name="claude:search" content="Application pour apprendre le français parlé quand on est arabophone débutant, avec la traduction en arabe sous chaque phrase. On écoute des phrases du quotidien, on choisit le bon sens, on répond à des situations (boulangerie, médecin, préfecture, téléphone) et on révise chaque jour. Parcours en lignes de métro, phrases sur des plaques de rue bleues, voix de synthèse ralentie et carte d'aide à montrer.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<!--fonts--><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><!--/fonts-->
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#121a33;--mut:#4b5577;--pan:#eef2fa;--pan2:#e2e8f5;--ln:#d3daea;--bl:#1d3c94;--blt:#1d3c94;--acc:#d63c31;--acc2:#c2332a;--ok:#11784b;--okbg:#e3f4eb;--no:#c42e26;--nobg:#fde8e6;--sh:#c6cfe6}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1330;--ink:#eef1fb;--mut:#aab4d4;--pan:#141e45;--pan2:#1c2856;--ln:#2a376a;--bl:#2447a8;--blt:#a9bdff;--acc:#e2483d;--acc2:#ff8077;--ok:#45d39a;--okbg:#0f3326;--no:#ff7d74;--nobg:#3a1515;--sh:#050a1c}}
@@ -674,18 +672,25 @@ function toast(t){const e=document.getElementById("toast");e.textContent=t;e.cla
 
 /* ===================== VOIX ===================== */
 const hasSS="speechSynthesis" in window;
+/* Appli Android : la voix passe par le moteur de synthèse vocale du téléphone */
+const AT=window.AndroidTTS||null;let uid=0;const pend={};
+window.__ttsDone=id=>{const f=pend[id];if(f){delete pend[id];f()}};
+const ttsWarn=()=>toast("Voix française absente : Réglages › Voix du téléphone · الصوت الفرنسي غير مثبت");
 let frV=[],tts=null,curBtn=null,warned=false;
 function vScore(v){const l=(v.lang||"").replace("_","-").toLowerCase();return(l==="fr-fr"?10:0)+(/google|enhanced|premium|natural|neural/i.test(v.name)?3:0)+(v.localService?1:0)}
 function loadV(){if(!hasSS)return;try{frV=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang||"")).sort((a,b)=>vScore(b)-vScore(a))}catch(e){frV=[]}const sel=document.getElementById("voice");if(sel)sel.innerHTML=voiceOpts()}
 if(hasSS){loadV();try{speechSynthesis.addEventListener("voiceschanged",loadV)}catch(e){speechSynthesis.onvoiceschanged=loadV}}
 function voice(){return frV.find(v=>v.name===st.set.voice)||frV[0]||null}
 function voiceOpts(){if(!frV.length)return'<option value="">Voix française par défaut</option>';return frV.map(v=>'<option value="'+esc(v.name)+'"'+(voice()===v?" selected":"")+">"+esc(v.name+" ("+v.lang+")")+"</option>").join("")}
-function stopSay(){try{if(hasSS)speechSynthesis.cancel()}catch(e){}try{if(tts)tts.stop()}catch(e){}if(curBtn){curBtn.classList.remove("on");curBtn=null}}
+function stopSay(){try{if(AT)AT.stop()}catch(e){}try{if(hasSS)speechSynthesis.cancel()}catch(e){}try{if(tts)tts.stop()}catch(e){}if(curBtn){curBtn.classList.remove("on");curBtn=null}}
 function say(text,slow,btn){
   const t=spoken(text);if(curBtn){curBtn.classList.remove("on");curBtn=null}try{if(tts)tts.stop()}catch(e){}
   const rate=slow?Math.max(.5,st.set.rate-.3):st.set.rate;
   if(btn){btn.classList.add("on");curBtn=btn}
   const done=()=>{if(btn)btn.classList.remove("on");if(curBtn===btn)curBtn=null};
+  if(AT){try{const s0=AT.status();
+    if(s0>=0){const id="u"+(++uid);pend[id]=done;AT.speak(t,rate,id);setTimeout(done,Math.max(5000,t.length*200/rate));if(s0===0)setTimeout(()=>{try{if(AT.status()<0)ttsWarn()}catch(e){}},3000);return}
+    ttsWarn();done();return}catch(e){}}
   if(hasSS&&(frV.length||!tts)){
     try{const u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";const v=voice();if(v)u.voice=v;u.rate=rate;u.onend=done;u.onerror=done;
       const sp=()=>{try{speechSynthesis.speak(u)}catch(e){done()}};
@@ -783,7 +788,7 @@ function settingsView(){
   const f=(id,lab,ph,type)=>'<label for="'+id+'">'+lab+'</label><input id="'+id+'" data-set="'+id+'" type="'+(type||"text")+'" value="'+esc(s[id]||"")+'" placeholder="'+ph+'" autocomplete="off">';
   return '<section class="band"><div class="wrap narrow"><button class="back" data-act="go" data-h="accueil">'+ic("prev")+' Accueil <span class="ar">الرئيسية</span></button>'+
   '<h1>Réglages <span class="ar">الإعدادات</span></h1><p class="lead">À remplir par la famille. Tout reste sur cet appareil.</p>'+
-  '<div class="fset"><h2>Voix <span class="ar">الصوت</span></h2><label for="voice">Voix française</label><select id="voice" data-set="voice">'+voiceOpts()+'</select>'+
+  '<div class="fset"><h2>Voix <span class="ar">الصوت</span></h2>'+(AT?'<p>La voix vient de la synthèse vocale du téléphone. Si elle ne parle pas français, installez la voix française ici :</p><div class="row"><button class="btn ghost" data-act="ttsset">Voix du téléphone <span class="ar">صوت الهاتف</span></button></div>':'<label for="voice">Voix française</label><select id="voice" data-set="voice">'+voiceOpts()+'</select>')+
   '<label for="rate">Vitesse : <output id="rateo">'+Math.round(s.rate*100)+' %</output></label><input id="rate" data-set="rate" type="range" min="0.6" max="1.1" step="0.05" value="'+s.rate+'">'+
   '<div class="row"><button class="say main" data-say="Bonjour ! Je parle un peu français.">'+ic("spk")+' Tester <span class="ar">جرّب</span></button></div></div>'+
   '<div class="fset"><h2>Taille du texte <span class="ar">حجم الخط</span></h2><div class="seg">'+[1,2,3].map(k=>'<button data-act="fs" data-v="'+k+'" class="'+(s.fs==k?"on":"")+'" style="font-size:'+[1,1.2,1.4][k-1]+'rem" aria-label="Taille '+k+'">A</button>').join("")+"</div></div>"+
@@ -793,7 +798,16 @@ function settingsView(){
   '<div class="fset"><h2>Progression <span class="ar">التقدّم</span></h2><p>'+seen+" phrases vues, "+ld+" leçon"+(ld>1?"s":"")+" terminée"+(ld>1?"s":"")+".</p>"+
   (resetAsk?'<p><b>Tout effacer ? Cette action est définitive.</b></p><div class="row"><button class="btn acc" data-act="reset2">Oui, tout effacer</button><button class="btn ghost" data-act="reset0">Annuler</button></div>'
    :'<div class="row"><button class="btn ghost" data-act="reset1">Remettre à zéro</button></div>')+
-  '</div><p class="small">La progression est enregistrée dans ce navigateur, sur cet appareil : utilisez toujours le même téléphone.</p></div></section>';
+  '</div><div class="fset"><h2>Sauvegarde <span class="ar">نسخ احتياطي</span></h2><p class="small">Pour réinstaller l’appli ou changer d’appareil sans perdre la progression : copiez ce code, puis collez-le sur le nouvel appareil.</p>'+
+  '<textarea id="bk" readonly rows="3">'+esc(bkCode())+'</textarea><div class="row"><button class="btn ghost" data-act="bkcopy">Copier le code</button></div>'+
+  '<label for="bkin">Coller un code de sauvegarde</label><textarea id="bkin" rows="3" placeholder="Code copié sur l’autre appareil"></textarea><div class="row"><button class="btn ghost" data-act="bkload">Restaurer</button></div></div>'+
+  '<p class="small">La progression est enregistrée sur cet appareil.</p></div></section>';
+}
+function bkCode(){try{return btoa(JSON.stringify({v:1,p:st.p,l:st.l,days:st.days}))}catch(e){return""}}
+function bkLoad(code){
+  try{const o=JSON.parse(atob(String(code).replace(/\s+/g,"")));if(!o||o.v!==1||typeof o.p!=="object")throw 0;
+    st.p=o.p||{};st.l=o.l||{};st.days=Array.isArray(o.days)?o.days:[];save();render();toast("Progression restaurée · تمت الاستعادة")}
+  catch(e){toast("Code invalide · رمز غير صالح")}
 }
 
 /* ===================== SÉANCES ===================== */
@@ -963,6 +977,10 @@ document.addEventListener("click",e=>{
   else if(a==="fs"){st.set.fs=+b.dataset.v;applyFs();save();render()}
   else if(a==="reset1"){resetAsk=true;render()}
   else if(a==="reset0"){resetAsk=false;render()}
+  else if(a==="ttsset"){try{AT&&AT.openSettings()}catch(e){}}
+  else if(a==="bkcopy"){const t=document.getElementById("bk");t.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(()=>toast("Code copié"),()=>toast(ok?"Code copié":"Sélectionnez le code puis copiez-le"));else toast(ok?"Code copié":"Sélectionnez le code puis copiez-le")}
+  else if(a==="bkload"){const v=(document.getElementById("bkin")||{}).value||"";if(v.trim())bkLoad(v)}
   else if(a==="reset2"){const keep=st.set;st=def();st.set=keep;resetAsk=false;save();render();toast("Progression remise à zéro.")}
 });
 document.addEventListener("input",e=>{

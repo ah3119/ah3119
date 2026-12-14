@@ -1,0 +1,11 @@
+# Fichiers générés par la construction
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/local.properties
+*.iml
+android/app/src/main/assets/index.html
+MonFrancais.apk
+# Clé de signature : ne JAMAIS la publier (le dépôt est public)
+android/keystore/
