@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papa App</title>
+<meta name="claude:search" content="Application pour apprendre le français parlé quand on est arabophone débutant, avec la traduction en arabe sous chaque phrase. On écoute des phrases du quotidien, on choisit le bon sens, on répond à des situations (boulangerie, médecin, préfecture, téléphone) et on révise chaque jour. Parcours en lignes de métro, phrases sur des plaques de rue bleues, voix de synthèse ralentie et carte d'aide à montrer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#121a33;--mut:#4b5577;--pan:#eef2fa;--pan2:#e2e8f5;--ln:#d3daea;--bl:#1d3c94;--blt:#1d3c94;--acc:#d63c31;--acc2:#c2332a;--ok:#11784b;--okbg:#e3f4eb;--no:#c42e26;--nobg:#fde8e6;--sh:#c6cfe6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1330;--ink:#eef1fb;--mut:#aab4d4;--pan:#141e45;--pan2:#1c2856;--ln:#2a376a;--bl:#2447a8;--blt:#a9bdff;--acc:#e2483d;--acc2:#ff8077;--ok:#45d39a;--okbg:#0f3326;--no:#ff7d74;--nobg:#3a1515;--sh:#050a1c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1330;--ink:#eef1fb;--mut:#aab4d4;--pan:#141e45;--pan2:#1c2856;--ln:#2a376a;--bl:#2447a8;--blt:#a9bdff;--acc:#e2483d;--acc2:#ff8077;--ok:#45d39a;--okbg:#0f3326;--no:#ff7d74;--nobg:#3a1515;--sh:#050a1c}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ar{font-family:"Noto Naskh Arabic",Tahoma,"Segoe UI",sans-serif;direction:rtl;unicode-bidi:isolate;line-height:1.8}
+.ic{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1040px;margin:0 auto}
+.narrow{max-width:680px}
+.band{padding:clamp(22px,4vw,52px) max(4vw,16px)}
+h1,h2,h3{line-height:1.1}
+h1 .ar,h2 .ar,h3 .ar{display:inline-block;margin-left:.45em;font-weight:600;color:var(--mut)}
+.lead{color:var(--mut);margin:.3em 0 1.2em}
+.lead .ar,.small .ar{display:block}
+.small{color:var(--mut);font-size:.92rem}
+
+/* header */
+.top{background:var(--bl);color:#fff;padding:10px max(4vw,16px)}
+.tbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand svg{width:46px;height:34px;flex:none}
+.brand b{display:block;font-size:1.2rem;line-height:1.1}
+.brand .ar{display:block;font-size:.95rem;opacity:.9;text-align:left;line-height:1.4}
+.top nav{display:flex;gap:8px;align-items:center}
+.tb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;min-width:46px;padding:0 12px;border-radius:12px;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:700}
+claude-share{--claude-color:#fff;--claude-background:transparent}
+body.insess .top,body.insess footer{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.2em .5em;min-height:3.3rem;padding:.55em 1.2em;border-radius:14px;border:2px solid transparent;font-weight:700;background:var(--pan);text-decoration:none;text-align:center}
+.btn .ar{font-weight:600}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.okb{background:var(--ok);color:#fff}
+:root[data-theme=dark] .btn.okb{color:#062417}
+.btn.ghost{background:transparent;border-color:var(--ln)}
+.btn.big{min-height:3.8rem;font-size:1.2rem;width:100%}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;font-weight:700;color:inherit}
+.back .ar{font-weight:600;opacity:.85}
+
+/* plaque de rue */
+.plaque{display:block;background:var(--bl);color:#fff;border-radius:16px;padding:1.4rem 1.6rem;box-shadow:inset 0 0 0 7px var(--bl),inset 0 0 0 10px #fff,0 8px 0 var(--sh);text-decoration:none}
+.pl-top{display:block;font-size:.95rem;opacity:.85}
+.pl-t{display:block;font-size:clamp(1.8rem,4.6vw,2.7rem);font-weight:700;line-height:1.06;margin:.25em 0 .15em}
+.pl-a{display:block;font-size:1.4rem;text-align:left}
+.plaque .dots{margin-top:.8rem}
+.plaque .dots i{border-color:#fff}
+.plaque .dots i.on{background:#fff}
+.plaque.card{text-align:center;padding:2rem 1.4rem;margin:1rem 0 .6rem}
+.plaque.card .fr{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:700;line-height:1.2;margin:0}
+.veil .fr{opacity:.55;letter-spacing:.2em}
+
+/* home */
+.hero{background:var(--bg)}
+.hgrid{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.hi h1{font-size:clamp(2rem,5vw,3.2rem);margin:0}
+.hi .h-ar{font-size:1.45rem;margin:.1em 0 1rem;color:var(--mut);text-align:left}
+.kick{margin:0 0 .5rem;font-weight:700}
+.kick .ar{margin-left:.4em;font-weight:600}
+.next .btn{margin-top:1.3rem}
+.side{display:grid;gap:12px}
+.tile{display:flex;gap:14px;align-items:center;text-align:left;padding:14px 16px;border-radius:14px;border:0;background:var(--pan);min-height:4.6rem;width:100%}
+.tile>.ic{width:2.1rem;height:2.1rem;color:var(--blt)}
+.tile b{display:block;font-size:1.12rem}
+.tile .ar{display:block;text-align:left;font-size:1.05rem;line-height:1.5}
+.tile small{display:block;color:var(--mut);font-size:.92rem}
+.tile.due{background:var(--acc);color:#fff}
+.tile.due>.ic,.tile.due small{color:#fff}
+.stats{margin:4px 0 0;color:var(--mut)}
+.stats b{color:var(--ink);font-size:1.25rem}
+.path{background:var(--pan)}
+.path h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin:0}
+.lines{display:grid;gap:30px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.line h3{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;font-size:1.25rem;margin:0 0 8px}
+.line h3 .ar{margin:0}
+.pill{background:var(--c);color:#fff;border-radius:999px;padding:.15em .75em;font-size:.95rem}
+.line ol{list-style:none;margin:0;padding:0;position:relative}
+.line ol::before{content:"";position:absolute;left:17px;top:24px;bottom:24px;width:8px;border-radius:4px;background:var(--c)}
+.line li a{position:relative;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 0;text-decoration:none;border-radius:12px;min-height:3.6rem}
+.line li a:hover{background:var(--pan2)}
+.stn{flex:none;width:42px;height:42px;display:grid;place-items:center}
+.stn::before,.stn .ic{grid-area:1/1}
+.stn::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--bg);border:6px solid var(--c)}
+.stn .ic{color:#fff;width:15px;height:15px;stroke-width:3.4;z-index:1}
+.done .stn::before{background:var(--c)}
+.cur .stn::before{width:36px;height:36px;border-width:8px}
+.nm{flex:1}
+.nm b{display:block;font-size:1.05rem;line-height:1.3}
+.nm .ar{display:block;text-align:left;color:var(--mut);font-size:1rem;line-height:1.5}
+.cur .nm b::after{content:"  ← ici";color:var(--acc2);font-weight:700}
+.dots{display:flex;gap:5px;flex:none}
+.dots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--c,var(--blt))}
+.dots i.on{background:var(--c,var(--blt))}
+footer{background:var(--bl);color:#fff}
+footer p{margin:.2em 0}
+footer .ar{display:block}
+
+/* lesson */
+.lhead{background:var(--c);color:#fff}
+.lhead .kick{opacity:.92;margin-top:.6rem}
+.lhead h1{font-size:clamp(2rem,5vw,3.1rem);margin:.1em 0 0}
+.lhead .h-ar{font-size:1.55rem;margin:.15em 0 0;text-align:left}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,48px);align-items:start}
+.steps{display:grid;gap:12px}
+.step{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:14px;background:var(--pan);border:2px solid transparent;min-height:4.6rem}
+.step>.ic{width:2.1rem;height:2.1rem;color:var(--c)}
+.step>span{flex:1}
+.step b{display:block;font-size:1.15rem}
+.step .ar{display:block;text-align:left;line-height:1.5}
+.step small{display:block;color:var(--mut);font-size:.92rem}
+.step.nx{border-color:var(--c)}
+.ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center;flex:none;color:#fff}
+.ck .ic{width:17px;height:17px;stroke-width:3.2}
+.step.ok .ck{border-color:var(--ok);background:var(--ok)}
+.plist h2{margin:0 0 .4rem;font-size:1.5rem}
+.plist ul{list-style:none;margin:0;padding:0}
+.plist li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);align-items:flex-start}
+.plist .fr{font-weight:700;font-size:1.15rem;margin:0}
+.plist .ar{margin:0;text-align:left;font-size:1.1rem}
+.plist .tip{margin:.2rem 0 0;color:var(--mut);font-size:1rem;text-align:left}
+
+/* speaker */
+.say{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:3.3rem;padding:.45em 1.15em;border-radius:999px;border:2px solid var(--blt);background:var(--bg);color:var(--blt);font-weight:700}
+.say .ar{font-weight:600}
+.say.main{background:var(--bl);border-color:var(--bl);color:#fff}
+.say.sm{min-height:46px;width:46px;padding:0;flex:none}
+.say.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(36,71,168,.28)}}
+@media (prefers-reduced-motion:reduce){.say.on{animation:none;outline:3px solid var(--acc)}.prog i{transition:none}}
+.spk{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:.6rem 0 1rem}
+
+/* session */
+.sess{max-width:680px;margin:0 auto;padding:8px max(16px,4vw) 56px}
+.sbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+.x{width:48px;height:48px;border-radius:50%;border:2px solid var(--ln);background:var(--bg);display:grid;place-items:center;flex:none}
+.prog{flex:1;height:12px;border-radius:6px;background:var(--pan);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .3s}
+.cnt{font-weight:700;color:var(--mut);flex:none}
+.ask{font-size:1.15rem;font-weight:700;margin:1.1rem 0 .4rem;text-align:center}
+.ask .ar{display:block;font-weight:600;color:var(--mut)}
+.sbody .ar.mean{font-size:1.65rem;text-align:center;margin:.3rem 0;font-weight:600}
+.ar.huge{font-size:clamp(1.8rem,7vw,2.6rem);text-align:center;font-weight:700;margin:1rem 0 1.2rem;line-height:1.6}
+.note{color:var(--mut);font-size:1.05rem;text-align:center;background:var(--pan);border-radius:12px;padding:.6em 1em;margin:.6rem 0}
+.hint{text-align:center;color:var(--mut)}
+.hint .ar{display:block}
+.opts{display:grid;gap:10px;margin:1rem 0}
+.opt{width:100%;min-height:3.6rem;padding:.7em 1em;border-radius:14px;border:2px solid var(--ln);background:var(--bg);text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:1.12rem}
+.opt>.ar:only-child{font-size:1.35rem;text-align:right}
+.opt .fr{font-weight:700}
+.opt .fr+.ar{text-align:left;font-size:1.05rem;color:var(--mut);line-height:1.5}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default;color:inherit}
+.opts.num{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.opts.num .opt{font-size:clamp(1.25rem,5vw,1.7rem);font-weight:700;text-align:center;align-items:center;white-space:nowrap}
+.fb{border-radius:16px;padding:1rem 1.2rem;margin-top:.4rem;text-align:center}
+.fb p{margin:.25em 0}
+.fb.good{background:var(--okbg)}
+.fb.bad{background:var(--nobg)}
+.fb .btn{margin-top:.7rem;width:100%}
+.fb .ar{font-size:1.2rem}
+.fb .fr{font-size:1.3rem;font-weight:700}
+.bubble{display:flex;gap:12px;align-items:flex-start;background:var(--pan);border-radius:20px 20px 20px 4px;padding:14px 16px;margin:.4rem 0}
+.bubble .fr{font-size:1.3rem;font-weight:700;margin:0;line-height:1.35}
+.bubble .ar{margin:.3rem 0 0;text-align:left;font-size:1.15rem;color:var(--mut)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:1.4rem;flex-wrap:wrap}
+.nav .btn{flex:1 1 200px}
+.nav.col{flex-direction:column}
+.nav.col .btn{flex:none;width:100%}
+.end{text-align:center;padding-top:1.6rem}
+.end h2{font-size:1.9rem;margin:.4rem 0}
+.end h2 .ar{display:block;margin:0}
+.medal{width:150px;height:150px;margin:0 auto 1rem;border-radius:50%;background:var(--bl);color:#fff;display:grid;place-content:center;justify-items:center;box-shadow:inset 0 0 0 7px var(--bl),inset 0 0 0 10px #fff,0 8px 0 var(--sh)}
+.medal b{font-size:3.2rem;line-height:1}
+.medal span{font-size:1.2rem;opacity:.9}
+.medal .ic{width:70px;height:70px;stroke-width:2.6}
+
+/* help, review, settings */
+.helpc .fr{font-size:clamp(1.5rem,5.4vw,2.1rem);font-weight:700;line-height:1.25;margin:0}
+.helpc .ar{margin:.5rem 0 0;font-size:1.3rem;text-align:left;opacity:.92}
+.hc{background:var(--pan);border-radius:16px;padding:1rem 1.2rem;margin:12px 0}
+.hc p{margin:.1em 0}
+.hc .big{font-size:1.6rem;font-weight:700;overflow-wrap:anywhere}
+.hc .ar{text-align:left;color:var(--mut)}
+.sos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.sos a{display:block;text-decoration:none;background:var(--pan);border-radius:14px;padding:12px 14px;border-left:8px solid var(--acc)}
+.sos b{font-size:2.3rem;display:block;line-height:1.05;color:var(--acc2)}
+.sos span{display:block}
+.sos .ar{text-align:left;color:var(--mut);line-height:1.5}
+.bars{display:grid;gap:12px;margin:1rem 0 1.4rem}
+.br{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr) 3rem;gap:10px;align-items:center}
+.br .ar{display:block;text-align:left;color:var(--mut);font-size:.95rem;line-height:1.4}
+.bt{height:16px;background:var(--pan);border-radius:8px;overflow:hidden}
+.bt i{display:block;height:100%;background:var(--bl);border-radius:8px}
+.br:nth-child(3) .bt i{background:var(--ok)}
+.br:nth-child(1) .bt i{background:var(--acc)}
+.br>b{text-align:right;font-size:1.2rem}
+.kinds{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin:1rem 0}
+.fset{background:var(--pan);border-radius:16px;padding:1rem 1.2rem;margin:14px 0;display:grid;gap:8px}
+.fset h2{margin:0 0 4px;font-size:1.25rem}
+.fset p{margin:0}
+label{font-weight:700;margin-top:4px}
+input,select,textarea{font-size:1rem;padding:.7em .8em;border-radius:10px;border:2px solid var(--ln);background:var(--bg);width:100%}
+input[type=range]{padding:0;accent-color:var(--acc);min-height:44px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;min-height:3rem;border-radius:12px;border:2px solid var(--ln);background:var(--bg);font-weight:700}
+.seg .on{border-color:var(--acc);background:var(--acc);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.8em 1.2em;border-radius:12px;max-width:min(92vw,520px);text-align:center;font-weight:700;z-index:9;display:none}
+#toast.on{display:block}
+@media(max-width:820px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.tb span{display:none}}
+@media(max-width:420px){.dots{display:none}.line .dots{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap tbar">
+  <a class="brand" href="#accueil" aria-label="Accueil">
+    <svg viewBox="0 0 46 34" aria-hidden="true"><rect x="1" y="1" width="44" height="32" rx="6" fill="#fff"/><rect x="4" y="4" width="38" height="26" rx="4" fill="none" stroke="#1d3c94" stroke-width="2"/><text x="23" y="22.5" text-anchor="middle" font-family="Atkinson Hyperlegible,system-ui,sans-serif" font-weight="700" font-size="13" fill="#1d3c94">Fr</text></svg>
+    <span><b>Mon français</b><span class="ar">فرنسيتي اليومية</span></span>
+  </a>
+  <nav>
+    <button class="tb" data-act="go" data-h="aide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h7M7 14h10"/></svg><span>Carte d’aide</span></button>
+    <button class="tb" data-act="go" data-h="reglages" aria-label="Réglages"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9"/></svg></button>
+    <claude-share></claude-share>
+  </nav>
+</div></header>
+<main id="app"><p class="band">Chargement…</p></main>
+<footer class="band"><div class="wrap">
+  <p><b>10 minutes chaque jour</b> valent mieux qu’une heure le dimanche. <span class="ar">عشر دقائق كل يوم أفضل من ساعة يوم الأحد.</span></p>
+  <p class="small" style="color:#dfe6ff">Voix : synthèse vocale de l’appareil. La progression est enregistrée sur cet appareil.</p>
+</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+/* ===================== CONTENU ===================== */
+/* P : [français, arabe, astuce?]   Q : [ce qu'on vous dit, arabe, [[bonne réponse, ar], [faux, ar], [faux, ar]], explication?] */
+const S=[
+{t:"Les bases",a:"الأساسيات",c:"#d43a30",L:[
+{t:"Saluer et remercier",a:"التحية والشكر",P:[
+["Bonjour.","صباح الخير / مرحباً","تُقال في أي وقت من النهار، وعند الدخول إلى أي محل أو مكتب. في فرنسا من الأدب أن تقولها دائماً."],
+["Bonsoir.","مساء الخير","تُقال ابتداءً من المساء (حوالي السادسة)."],
+["Au revoir.","مع السلامة / إلى اللقاء"],
+["Merci beaucoup.","شكراً جزيلاً"],
+["De rien.","العفو / لا شكر على واجب","الجواب على « merci »."],
+["S'il vous plaît.","من فضلك","مع شخص لا تعرفه. مع العائلة والأصدقاء: « s'il te plaît »."],
+["Excusez-moi.","المعذرة / اسمح لي","لطلب الانتباه أو للاعتذار."],
+["Comment allez-vous ?","كيف حالك؟ (بصيغة الاحترام)","مع العائلة نقول ببساطة: « Ça va ? »"],
+["Ça va bien, merci. Et vous ?","بخير، شكراً. وأنت؟"],
+["Bonne journée !","نهاراً سعيداً!","تُقال عند المغادرة. في المساء: « Bonne soirée ! »"]],
+Q:[
+["Bonjour monsieur, comment allez-vous ?","مرحباً سيدي، كيف حالك؟",[["Ça va bien, merci. Et vous ?","بخير، شكراً. وأنت؟"],["De rien.","العفو."],["Bonne nuit.","تصبح على خير."]]],
+["Merci beaucoup, monsieur !","شكراً جزيلاً يا سيدي!",[["De rien.","العفو."],["Bonsoir.","مساء الخير."],["Excusez-moi.","المعذرة."]]],
+["Au revoir, bonne journée !","مع السلامة، نهاراً سعيداً!",[["Merci, à vous aussi. Au revoir !","شكراً، ولك أيضاً. مع السلامة!"],["Comment allez-vous ?","كيف حالك؟"],["S'il vous plaît.","من فضلك."]]]]},
+{t:"Se présenter",a:"التعريف بنفسك",P:[
+["Je m'appelle {p}.","اسمي {p}."],
+["Comment vous appelez-vous ?","ما اسمك؟"],
+["Enchanté.","تشرّفت بمعرفتك."],
+["Je viens d'Algérie.","جئت من الجزائر / أنا من الجزائر."],
+["Je suis algérien.","أنا جزائري."],
+["J'habite {v} avec ma famille.","أسكن {va} مع عائلتي."],
+["Je parle arabe. Je parle un peu français.","أتكلم العربية. أتكلم قليلاً من الفرنسية."],
+["J'ai travaillé dans l'administration.","عملت في الإدارة."],
+["Je suis à la retraite.","أنا متقاعد."],
+["Je suis en France depuis peu.","وصلت إلى فرنسا منذ مدة قصيرة."]],
+Q:[
+["Comment vous appelez-vous ?","ما اسمك؟",[["Je m'appelle {p}.","اسمي {p}."],["J'ai faim.","أنا جائع."],["À demain !","إلى الغد!"]]],
+["Vous venez d'où ?","من أين أنت؟",[["Je viens d'Algérie.","جئت من الجزائر."],["Je vais bien.","أنا بخير."],["C'est deux euros.","ثمنه يوروان."]]],
+["Vous parlez français ?","هل تتكلم الفرنسية؟",[["Un peu. Parlez lentement, s'il vous plaît.","قليلاً. تكلّم ببطء من فضلك."],["Oui, il fait froid.","نعم، الجو بارد."],["Non, je suis à la retraite.","لا، أنا متقاعد."]]]]},
+{t:"Quand on ne comprend pas",a:"عندما لا تفهم",P:[
+["Je ne comprends pas.","لا أفهم."],
+["Pardon ?","عفواً؟ (لم أسمع جيداً)"],
+["Pouvez-vous répéter, s'il vous plaît ?","هل يمكنك أن تعيد من فضلك؟"],
+["Parlez lentement, s'il vous plaît.","تكلّم ببطء من فضلك."],
+["Pouvez-vous l'écrire, s'il vous plaît ?","هل يمكنك أن تكتبها من فضلك؟","سلاح مهم: أنت تقرأ الفرنسية أحسن مما تسمعها."],
+["Qu'est-ce que ça veut dire ?","ماذا يعني هذا؟"],
+["Comment on dit ça en français ?","كيف نقول هذا بالفرنسية؟"],
+["Je ne parle pas bien français.","لا أتكلم الفرنسية جيداً."],
+["Vous parlez arabe ?","هل تتكلم العربية؟"],
+["J'ai besoin d'un interprète.","أحتاج إلى مترجم.","في المستشفى أو في الإدارة، يمكنك أن تطلب مترجماً."],
+["D'accord, j'ai compris.","حسناً، فهمت."]],
+Q:[
+["Vous devez remplir ce formulaire et revenir demain avec tous les documents.","يجب أن تملأ هذه الاستمارة وتعود غداً بكل الوثائق.",[["Pardon, parlez lentement, s'il vous plaît.","عفواً، تكلّم ببطء من فضلك."],["Bonne soirée !","مساءً سعيداً!"],["Je viens d'Algérie.","جئت من الجزائر."]],"عندما يتكلم شخص بسرعة، اطلب منه أن يبطئ: هذا عادي تماماً."],
+["Votre rendez-vous est le 12 mars à 14 h 30.","موعدك يوم 12 مارس على الساعة 14:30.",[["Pouvez-vous l'écrire, s'il vous plaît ?","هل يمكنك أن تكتبه من فضلك؟"],["Merci, j'ai faim.","شكراً، أنا جائع."],["Je suis algérien.","أنا جزائري."]],"للمواعيد والأرقام، اطلب دائماً أن تُكتب لك."],
+["C'est au fond du couloir, la porte à gauche.","إنه في آخر الرواق، الباب على اليسار.",[["Pardon ? Qu'est-ce que ça veut dire, « couloir » ?","عفواً؟ ماذا تعني كلمة « couloir »؟"],["Deux croissants, s'il vous plaît.","قطعتا كرواسون من فضلك."],["Bon appétit !","بالهناء والشفاء!"]]]]},
+{t:"Les nombres et l'argent",a:"الأرقام والمال",P:[
+["un, deux, trois, quatre, cinq","واحد، اثنان، ثلاثة، أربعة، خمسة"],
+["six, sept, huit, neuf, dix","ستة، سبعة، ثمانية، تسعة، عشرة"],
+["onze, douze, treize, quatorze, quinze, seize","أحد عشر، اثنا عشر، ثلاثة عشر، أربعة عشر، خمسة عشر، ستة عشر","انتبه: treize (13) ≠ trente (30)، quatorze (14) ≠ quarante (40)، seize (16) ≠ soixante (60)."],
+["vingt, trente, quarante, cinquante, soixante","عشرون، ثلاثون، أربعون، خمسون، ستون"],
+["soixante-dix, quatre-vingts, quatre-vingt-dix","سبعون، ثمانون، تسعون","soixante-dix = ستون وعشرة، quatre-vingts = أربع مرات عشرين، quatre-vingt-dix = أربع مرات عشرين وعشرة."],
+["cent, mille","مئة، ألف"],
+["C'est combien ?","بكم هذا؟"],
+["Ça fait douze euros cinquante.","المجموع 12,50 يورو.","« douze euros cinquante » = اثنا عشر يورو وخمسون سنتيماً."],
+["Je peux payer par carte ?","هل يمكنني الدفع بالبطاقة؟"],
+["Je paie en espèces.","أدفع نقداً."],
+["Voici votre monnaie et votre ticket.","تفضّل الباقي والوصل."],
+["C'est trop cher.","هذا غالٍ جداً."]],
+Q:[
+["Ça fait quatre euros vingt, s'il vous plaît.","المجموع 4,20 يورو من فضلك.",[["Voilà. Je peux payer par carte ?","تفضّل. هل يمكنني الدفع بالبطاقة؟"],["Il est huit heures.","الساعة الثامنة."],["Je m'appelle {p}.","اسمي {p}."]]],
+["Vous payez comment ?","كيف ستدفع؟",[["En espèces.","نقداً."],["En Algérie.","في الجزائر."],["Demain matin.","غداً صباحاً."]]],
+["Vous voulez le ticket ?","هل تريد الوصل؟",[["Oui, merci.","نعم، شكراً."],["Non, c'est mon fils.","لا، هذا ابني."],["Bonsoir, madame.","مساء الخير سيدتي."]]]]},
+{t:"L'heure et les jours",a:"الوقت والأيام",P:[
+["Quelle heure est-il ?","كم الساعة؟"],
+["Il est dix heures et demie.","الساعة العاشرة والنصف."],
+["aujourd'hui, demain, hier","اليوم، غداً، أمس"],
+["lundi, mardi, mercredi, jeudi","الاثنين، الثلاثاء، الأربعاء، الخميس"],
+["vendredi, samedi, dimanche","الجمعة، السبت، الأحد","في فرنسا عطلة نهاية الأسبوع هي السبت والأحد."],
+["le matin, l'après-midi, le soir","الصباح، بعد الظهر، المساء"],
+["À quelle heure ?","في أي ساعة؟"],
+["Le rendez-vous est à quatorze heures.","الموعد على الساعة 14:00 (الثانية بعد الظهر).","في المواعيد يستعملون نظام 24 ساعة: quatorze heures = الثانية بعد الظهر."],
+["C'est ouvert. / C'est fermé.","مفتوح. / مغلق."],
+["la semaine prochaine","الأسبوع القادم"],
+["À demain ! À lundi !","إلى الغد! إلى يوم الاثنين!"]],
+Q:[
+["Le médecin peut vous recevoir mardi à 9 h. Ça vous va ?","الطبيب يستطيع استقبالك يوم الثلاثاء على الساعة 9. هل يناسبك؟",[["Oui, mardi à neuf heures, c'est parfait.","نعم، الثلاثاء على التاسعة، ممتاز."],["Non, je suis algérien.","لا، أنا جزائري."],["Bonne nuit.","تصبح على خير."]]],
+["Désolé monsieur, c'est fermé. Revenez lundi.","آسف سيدي، إنه مغلق. عد يوم الاثنين.",[["D'accord, à lundi.","حسناً، إلى يوم الاثنين."],["Il fait chaud.","الجو حار."],["C'est trop cher.","هذا غالٍ جداً."]]],
+["Excusez-moi, quelle heure est-il ?","المعذرة، كم الساعة؟",[["Il est onze heures.","الساعة الحادية عشرة."],["C'est mercredi.","اليوم الأربعاء."],["Il fait beau.","الجو جميل."]]]]}
+]},
+{t:"La vie de tous les jours",a:"الحياة اليومية",c:"#1f5fc4",L:[
+{t:"À la maison, en famille",a:"في البيت ومع العائلة",P:[
+["J'ai faim. / J'ai soif.","أنا جائع. / أنا عطشان."],
+["C'est très bon !","هذا لذيذ جداً!"],
+["Je suis fatigué, je vais dormir.","أنا متعب، سأذهب لأنام."],
+["J'ai froid. Tu peux monter le chauffage ?","أشعر بالبرد. هل يمكنك أن ترفع التدفئة؟"],
+["Où sont mes lunettes ?","أين نظارتي؟"],
+["Je sors faire un tour.","سأخرج لأتمشى قليلاً."],
+["Je reviens dans une heure.","سأعود بعد ساعة."],
+["C'est mon fils. / C'est ma fille.","هذا ابني. / هذه ابنتي."],
+["mes petits-enfants","أحفادي"],
+["Tu as besoin de quelque chose ?","هل تحتاج إلى شيء؟"],
+["Un instant, j'arrive !","لحظة، أنا قادم!","عندما يرنّ أحد الجرس."]],
+Q:[
+["Papa, tu as faim ? Tu veux manger ?","أبي، هل أنت جائع؟ هل تريد أن تأكل؟",[["Oui, j'ai faim.","نعم، أنا جائع."],["Je viens d'Algérie.","جئت من الجزائر."],["C'est fermé.","إنه مغلق."]]],
+["Tu vas où ?","إلى أين أنت ذاهب؟",[["Je sors faire un tour. Je reviens dans une heure.","سأخرج لأتمشى. سأعود بعد ساعة."],["J'ai soixante euros.","عندي ستون يورو."],["Pardon, c'est combien ?","عفواً، بكم هذا؟"]]],
+["Bonjour, c'est le facteur ! J'ai un colis pour vous.","مرحباً، أنا ساعي البريد! عندي طرد لك.",[["Un instant, j'arrive !","لحظة، أنا قادم!"],["Je suis fatigué, au revoir.","أنا متعب، مع السلامة."],["Il est dix heures et demie.","الساعة العاشرة والنصف."]]]]},
+{t:"Boulangerie et marché",a:"المخبزة والسوق",P:[
+["Une baguette, s'il vous plaît.","خبزة « باغيت » من فضلك."],
+["Je voudrais deux croissants.","أريد قطعتين من الكرواسون.","« Je voudrais » = أريد، بطريقة مهذبة."],
+["Et avec ceci ?","وماذا أيضاً؟","سؤال يطرحه البائع دائماً."],
+["Ce sera tout, merci.","هذا كل شيء، شكراً."],
+["Un kilo de tomates, s'il vous plaît.","كيلو طماطم من فضلك."],
+["C'est combien le kilo ?","بكم الكيلو؟"],
+["Je peux goûter ?","هل يمكنني أن أتذوّق؟"],
+["Vous avez de la viande halal ?","هل عندك لحم حلال؟"],
+["Je ne mange pas de porc.","لا آكل لحم الخنزير."],
+["Un sac, s'il vous plaît.","كيس من فضلك."]],
+Q:[
+["Bonjour monsieur, je vous écoute.","مرحباً سيدي، تفضّل (ماذا تريد؟)",[["Bonjour, une baguette, s'il vous plaît.","مرحباً، خبزة باغيت من فضلك."],["Je ne comprends pas l'heure.","لا أفهم الساعة."],["Au revoir, à demain.","مع السلامة، إلى الغد."]],"« Je vous écoute » = تفضّل، أنا أسمعك."],
+["Et avec ceci ?","وماذا أيضاً؟",[["Ce sera tout, merci.","هذا كل شيء، شكراً."],["Je viens d'Algérie.","جئت من الجزائر."],["Il est midi.","إنه منتصف النهار."]]],
+["Les tomates sont à trois euros le kilo.","الطماطم بثلاثة يورو للكيلو.",[["D'accord, un kilo, s'il vous plaît.","حسناً، كيلو من فضلك."],["Non, je ne suis pas fatigué.","لا، لست متعباً."],["Bonne nuit !","تصبح على خير!"]]]]},
+{t:"Au supermarché",a:"في المتجر الكبير",P:[
+["Où est le lait, s'il vous plaît ?","أين الحليب من فضلك؟"],
+["C'est dans quel rayon ?","في أي قسم؟","le rayon = قسم أو رفّ في المتجر."],
+["Je cherche l'huile d'olive.","أبحث عن زيت الزيتون."],
+["Il n'y en a plus.","لم يبقَ منه (نفد)."],
+["Vous êtes le dernier ?","هل أنت آخر واحد في الطابور؟"],
+["la caisse","الصندوق (مكان الدفع)"],
+["Vous avez la carte du magasin ?","هل عندك بطاقة المتجر؟","إن لم تكن عندك: « Non, merci »."],
+["C'est en promotion.","عليه تخفيض."],
+["À consommer avant le…","يُستهلك قبل… (تاريخ انتهاء الصلاحية)","مكتوب على المنتجات الغذائية."],
+["Vous voulez un sac ?","هل تريد كيساً؟","الأكياس غالباً بمقابل في فرنسا: خذ كيسك معك."]],
+Q:[
+["Vous avez la carte du magasin ?","هل عندك بطاقة المتجر؟",[["Non, merci.","لا، شكراً."],["Oui, à droite.","نعم، على اليمين."],["Il est dix heures.","الساعة العاشرة."]]],
+["Le lait ? C'est au fond du magasin, à droite.","الحليب؟ في آخر المتجر، على اليمين.",[["Merci ! Au fond, à droite.","شكراً! في الآخر، على اليمين."],["Merci ! À l'entrée, à gauche.","شكراً! عند المدخل، على اليسار."],["Je n'ai pas soif.","لست عطشاناً."]],"اسمع جيداً: au fond = في الآخر، à droite = على اليمين."],
+["Vous voulez un sac ?","هل تريد كيساً؟",[["Non merci, j'ai mon sac.","لا شكراً، عندي كيسي."],["Oui, c'est mon fils.","نعم، هذا ابني."],["À quelle heure ?","في أي ساعة؟"]]]]},
+{t:"Demander son chemin",a:"السؤال عن الطريق",P:[
+["Excusez-moi, où est la gare ?","المعذرة، أين محطة القطار؟"],
+["C'est loin ?","هل هو بعيد؟"],
+["C'est tout droit.","إنه على طول (مستقيم)."],
+["À gauche. / À droite.","على اليسار. / على اليمين."],
+["Prenez la deuxième rue à droite.","خذ الشارع الثاني على اليمين."],
+["C'est à cinq minutes à pied.","على بعد خمس دقائق مشياً."],
+["en face de… / à côté de…","مقابل… / بجانب…"],
+["Je suis perdu.","أنا تائه."],
+["Je cherche cette adresse.","أبحث عن هذا العنوان.","وأظهر لهم الورقة أو الهاتف."],
+["Il y a une pharmacie près d'ici ?","هل توجد صيدلية قريبة من هنا؟"]],
+Q:[
+["Vous cherchez quelque chose, monsieur ?","هل تبحث عن شيء يا سيدي؟",[["Oui, je suis perdu. Je cherche cette adresse.","نعم، أنا تائه. أبحث عن هذا العنوان."],["Non, j'ai faim.","لا، أنا جائع."],["C'est trop cher.","هذا غالٍ جداً."]]],
+["La poste ? C'est tout droit, puis à gauche.","البريد؟ على طول، ثم على اليسار.",[["Tout droit, puis à gauche. Merci !","على طول، ثم على اليسار. شكراً!"],["À droite, puis tout droit. Merci !","على اليمين، ثم على طول. شكراً!"],["Je ne mange pas de porc.","لا آكل لحم الخنزير."]],"أعد الطريق بصوت مرتفع: هكذا يصحّحك الشخص إن أخطأت."],
+["C'est loin. Il faut prendre le bus.","إنه بعيد. يجب أن تأخذ الحافلة.",[["Quel bus, s'il vous plaît ?","أي حافلة من فضلك؟"],["D'accord, c'est à côté.","حسناً، إنه قريب."],["Bonne nuit.","تصبح على خير."]]]]},
+{t:"Bus, tram, métro",a:"الحافلة والترامواي والميترو",P:[
+["Où est l'arrêt de bus ?","أين موقف الحافلة؟"],
+["Un ticket, s'il vous plaît.","تذكرة من فضلك."],
+["Ce bus va à la gare ?","هل هذه الحافلة تذهب إلى المحطة؟"],
+["Quelle ligne pour aller au centre-ville ?","أي خط للذهاب إلى وسط المدينة؟"],
+["Il faut valider le ticket.","يجب تمرير التذكرة على الآلة.","عند كل صعود، مرّر التذكرة أو البطاقة على الآلة، وإلا قد تدفع غرامة."],
+["Je descends au prochain arrêt.","سأنزل في المحطة القادمة."],
+["Il faut changer à la gare.","يجب أن تغيّر الخط في المحطة."],
+["Le prochain bus est dans dix minutes.","الحافلة القادمة بعد عشر دقائق."],
+["Le bus est en retard.","الحافلة متأخرة."],
+["Contrôle ! Votre titre de transport, s'il vous plaît.","مراقبة! تذكرتك من فضلك.","le titre de transport = التذكرة أو بطاقة النقل."]],
+Q:[
+["Contrôle ! Votre titre de transport, s'il vous plaît.","مراقبة! تذكرتك من فضلك.",[["Voilà mon ticket.","تفضّل، هذه تذكرتي."],["Je descends à gauche.","أنزل على اليسار."],["Ce sera tout.","هذا كل شيء."]]],
+["Ce bus ne va pas à la gare. Prenez la ligne 3.","هذه الحافلة لا تذهب إلى المحطة. خذ الخط 3.",[["D'accord, la ligne 3. Merci !","حسناً، الخط 3. شكراً!"],["D'accord, la ligne 2. Merci !","حسناً، الخط 2. شكراً!"],["Je suis à la retraite.","أنا متقاعد."]]],
+["Le tram est en panne aujourd'hui.","الترامواي معطّل اليوم.",[["Il y a un bus, alors ?","هل توجد حافلة إذن؟"],["Merci, je prends le tram.","شكراً، سآخذ الترامواي."],["C'est halal ?","هل هذا حلال؟"]],"« en panne » = معطّل."]]},
+{t:"Au café, avec les voisins",a:"في المقهى ومع الجيران",P:[
+["Un café, s'il vous plaît.","قهوة من فضلك."],
+["Un thé, s'il vous plaît.","شاي من فضلك."],
+["L'addition, s'il vous plaît.","الحساب من فضلك."],
+["Bonjour, je suis le nouveau voisin.","مرحباً، أنا الجار الجديد."],
+["J'habite au troisième étage.","أسكن في الطابق الثالث."],
+["Il fait beau aujourd'hui !","الجو جميل اليوم!"],
+["Je ne bois pas d'alcool.","لا أشرب الكحول."],
+["Venez prendre un thé à la maison.","تفضّلوا لشرب الشاي عندنا."],
+["Avec plaisir !","بكل سرور!"],
+["Merci, c'est gentil.","شكراً، هذا لطف منك."],
+["Bon week-end !","عطلة نهاية أسبوع سعيدة!"]],
+Q:[
+["Qu'est-ce que vous prenez ?","ماذا تشرب؟",[["Un café, s'il vous plaît.","قهوة من فضلك."],["Je prends le bus.","آخذ الحافلة."],["Je suis perdu.","أنا تائه."]],"« prendre » = أخذ، ويُستعمل للمشروب وللحافلة."],
+["Bonjour ! Vous êtes nouveau dans l'immeuble ?","مرحباً! هل أنت جديد في العمارة؟",[["Oui, je suis le nouveau voisin. J'habite au troisième.","نعم، أنا الجار الجديد. أسكن في الطابق الثالث."],["Non, c'est trop cher.","لا، هذا غالٍ جداً."],["À gauche, puis tout droit.","على اليسار، ثم على طول."]]],
+["Vous voulez un verre de vin ?","هل تريد كأس نبيذ؟",[["Non merci, je ne bois pas d'alcool. Un jus, avec plaisir.","لا شكراً، لا أشرب الكحول. عصير، بكل سرور."],["Oui, à demain.","نعم، إلى الغد."],["L'addition, s'il vous plaît.","الحساب من فضلك."]]]]}
+]},
+{t:"La santé",a:"الصحة",c:"#0b7a5a",L:[
+{t:"Chez le médecin",a:"عند الطبيب",P:[
+["Je voudrais prendre rendez-vous avec le médecin.","أريد أن آخذ موعداً مع الطبيب."],
+["J'ai mal à la tête.","رأسي يؤلمني."],
+["J'ai mal au ventre. / J'ai mal au dos.","بطني يؤلمني. / ظهري يؤلمني."],
+["J'ai de la fièvre.","عندي حمّى."],
+["Depuis trois jours.","منذ ثلاثة أيام."],
+["Je suis diabétique. / J'ai de la tension.","عندي السكري. / عندي ضغط الدم."],
+["Je prends ces médicaments.","أتناول هذه الأدوية.","احمل معك دائماً علب أدويتك أو قائمتها."],
+["Où est-ce que vous avez mal ?","أين تشعر بالألم؟"],
+["Respirez profondément. Allongez-vous ici.","تنفّس بعمق. استلقِ هنا."],
+["Vous avez des allergies ?","هل عندك حساسية من شيء؟"],
+["Voici votre ordonnance.","هذه وصفتك الطبية."],
+["Vous avez un médecin traitant ?","هل عندك طبيب معالج (طبيب العائلة)؟","في فرنسا يُنصح باختيار « médecin traitant »: بدونه يكون تعويض المصاريف أقل."]],
+Q:[
+["Qu'est-ce qui ne va pas ?","ممّ تشكو؟",[["J'ai mal au ventre depuis deux jours.","بطني يؤلمني منذ يومين."],["Ça va bien, merci, au revoir.","بخير، شكراً، مع السلامة."],["Un café, s'il vous plaît.","قهوة من فضلك."]]],
+["Vous avez des allergies ?","هل عندك حساسية؟",[["Non, je n'ai pas d'allergie.","لا، ليست عندي حساسية."],["Oui, je suis algérien.","نعم، أنا جزائري."],["Oui, à droite.","نعم، على اليمين."]]],
+["Vous prenez des médicaments ?","هل تتناول أدوية؟",[["Oui, pour le diabète. Voici la liste.","نعم، للسكري. هذه هي القائمة."],["Non, je prends le bus.","لا، آخذ الحافلة."],["C'est trop cher.","هذا غالٍ جداً."]]]]},
+{t:"À la pharmacie",a:"في الصيدلية",P:[
+["J'ai une ordonnance.","عندي وصفة طبية."],
+["Vous avez quelque chose contre la toux ?","هل عندك شيء ضد السعال؟"],
+["Combien de fois par jour ?","كم مرة في اليوم؟"],
+["Deux comprimés par jour, matin et soir.","حبتان في اليوم، صباحاً ومساءً."],
+["Avant ou après le repas ?","قبل الأكل أم بعده؟"],
+["Vous avez votre carte Vitale ?","هل عندك بطاقة فيتال؟","la carte Vitale = بطاقة التأمين الصحي. تُعطى للصيدلي وللطبيب."],
+["Et votre mutuelle ?","وتأمينك التكميلي؟","la mutuelle = تأمين تكميلي يدفع ما لا يعوّضه الضمان الاجتماعي."],
+["Le générique, ça vous va ?","هل يناسبك الدواء الجنيس؟","le générique = نفس الدواء بسعر أقل."],
+["la pharmacie de garde","الصيدلية المناوبة (في الليل وأيام العطل)"],
+["à jeun","على الريق"],
+["Ne pas dépasser la dose indiquée.","لا تتجاوز الجرعة المحددة.","جملة مكتوبة على علب الأدوية."]],
+Q:[
+["Vous avez votre carte Vitale ?","هل عندك بطاقة فيتال؟",[["Oui, la voilà.","نعم، تفضّل."],["Non, je ne bois pas.","لا، لا أشرب."],["Tout droit.","على طول."]]],
+["Prenez un comprimé trois fois par jour, après les repas.","تناول حبة ثلاث مرات في اليوم، بعد الأكل.",[["Trois fois par jour, après les repas. D'accord.","ثلاث مرات في اليوم، بعد الأكل. حسناً."],["Deux fois par jour, avant les repas. D'accord.","مرتين في اليوم، قبل الأكل. حسناً."],["Je cherche la gare.","أبحث عن محطة القطار."]],"أعد الجملة بصوت مرتفع: هكذا تتأكد أنك فهمت جيداً."],
+["Je vous donne le générique, ça vous va ?","سأعطيك الدواء الجنيس، هل يناسبك؟",[["Oui, ça me va.","نعم، يناسبني."],["Non, je suis à la retraite.","لا، أنا متقاعد."],["C'est au fond, à gauche.","إنه في الآخر، على اليسار."]]]]},
+{t:"Les urgences",a:"الطوارئ",P:[
+["Au secours !","النجدة!"],
+["Appelez une ambulance !","اتصلوا بالإسعاف!"],
+["C'est urgent.","الأمر مستعجل."],
+["Je me sens mal.","لست على ما يرام."],
+["J'ai mal à la poitrine.","عندي ألم في الصدر.","ألم في الصدر: اتصل فوراً بالرقم 15."],
+["Quinze : le Samu, les urgences médicales.","15: الإسعاف الطبي (Samu)"],
+["Dix-sept : la police.","17: الشرطة"],
+["Dix-huit : les pompiers.","18: الحماية المدنية (رجال الإطفاء)","مثل « الحماية المدنية » في الجزائر."],
+["Cent douze : le numéro d'urgence européen.","112: رقم الطوارئ الأوروبي","يعمل من أي هاتف في أوروبا."],
+["Où sont les urgences ?","أين قسم الاستعجالات؟"],
+["J'ai perdu mes papiers.","أضعت وثائقي."],
+["On m'a volé mon portefeuille.","سُرقت محفظتي."]],
+Q:[
+["Samu, j'écoute. Quelle est votre adresse ?","الإسعاف، أسمعك. ما هو عنوانك؟",[["10, rue de la République, au deuxième étage.","10، شارع الجمهورية، الطابق الثاني."],["J'ai froid, merci.","أشعر بالبرد، شكراً."],["Demain matin.","غداً صباحاً."]],"احفظ عنوانك جيداً، واكتبه في « Carte d'aide » (بطاقة المساعدة)."],
+["Qu'est-ce qui se passe ?","ماذا يحدث؟",[["Mon voisin est tombé, il ne bouge plus.","سقط جاري، ولم يعد يتحرك."],["Je voudrais un café.","أريد قهوة."],["C'est en promotion.","عليه تخفيض."]]],
+["Qu'est-ce qu'on vous a volé ?","ماذا سُرق منك؟",[["Mon portefeuille, avec mes papiers.","محفظتي، مع وثائقي."],["Deux croissants.","قطعتا كرواسون."],["Le bus est en retard.","الحافلة متأخرة."]]]]}
+]},
+{t:"Les démarches",a:"الإدارة والوثائق",c:"#b85600",L:[
+{t:"Au guichet",a:"في الشبّاك",P:[
+["J'ai rendez-vous à dix heures.","عندي موعد على الساعة العاشرة."],
+["Prenez un ticket et attendez votre tour.","خذ رقماً وانتظر دورك."],
+["Voici mon passeport.","تفضّل جواز سفري."],
+["Remplissez ce formulaire.","املأ هذه الاستمارة."],
+["Signez ici, s'il vous plaît.","وقّع هنا من فضلك."],
+["Il faut une photocopie.","تلزم نسخة مصوّرة (فوطوكوبي)."],
+["Il manque un document.","تنقص وثيقة."],
+["un justificatif de domicile","إثبات السكن","مثلاً فاتورة كهرباء، أو « attestation d'hébergement » (شهادة إيواء) من الشخص الذي تسكن عنده، مع نسخة من هويته."],
+["Je peux avoir un reçu ?","هل يمكنني الحصول على وصل؟"],
+["C'est en cours de traitement.","الملف قيد المعالجة."],
+["Votre dossier est complet.","ملفك كامل."]],
+Q:[
+["Vous avez rendez-vous ?","هل عندك موعد؟",[["Oui, à dix heures. Voici ma convocation.","نعم، على العاشرة. هذا استدعائي."],["Non, je ne mange pas de porc.","لا، لا آكل لحم الخنزير."],["Oui, il fait beau.","نعم، الجو جميل."]]],
+["Il manque un justificatif de domicile.","ينقص إثبات السكن.",[["D'accord, je reviens avec une attestation d'hébergement.","حسناً، سأعود بشهادة إيواء."],["Merci, donc le dossier est complet.","شكراً، إذن الملف كامل."],["Un kilo, s'il vous plaît.","كيلو من فضلك."]],"« il manque » = ينقص: الملف ليس كاملاً."],
+["Signez en bas de la page, s'il vous plaît.","وقّع أسفل الصفحة من فضلك.",[["Ici, en bas ? D'accord.","هنا، في الأسفل؟ حسناً."],["Je n'ai pas soif.","لست عطشاناً."],["Au revoir, à demain.","مع السلامة، إلى الغد."]]]]},
+{t:"À la préfecture",a:"في المحافظة",P:[
+["la préfecture","المحافظة","تشبه « الولاية » في الجزائر: هناك تُعالَج وثائق الإقامة."],
+["le certificat de résidence algérien","شهادة الإقامة الخاصة بالجزائريين","الجزائريون يحصلون على « certificat de résidence » بدل « titre de séjour »، حسب الاتفاقية الفرنسية الجزائرية لسنة 1968."],
+["le titre de séjour","بطاقة الإقامة"],
+["Je viens pour mon certificat de résidence.","جئت من أجل شهادة إقامتي."],
+["le récépissé","الوصل المؤقت","وثيقة مؤقتة تثبت أن طلبك قيد الدراسة. احتفظ بها دائماً معك."],
+["une pièce justificative","وثيقة ثبوتية"],
+["un acte de naissance","شهادة (عقد) الميلاد"],
+["une photo d'identité","صورة شمسية"],
+["les empreintes digitales","البصمات"],
+["Votre dossier est incomplet.","ملفك ناقص."],
+["Vous recevrez un SMS quand la carte sera prête.","ستصلك رسالة نصية عندما تكون البطاقة جاهزة."],
+["la date d'expiration","تاريخ انتهاء الصلاحية"]],
+Q:[
+["Vous venez pour quelle démarche ?","لأي إجراء جئت؟",[["Pour mon certificat de résidence.","من أجل شهادة إقامتي."],["Pour un kilo de tomates.","من أجل كيلو طماطم."],["Je descends au prochain arrêt.","سأنزل في المحطة القادمة."]]],
+["Il nous faut une photo d'identité récente.","نحتاج صورة شمسية حديثة.",[["D'accord, je vais faire des photos.","حسناً، سأذهب لأتصوّر."],["Je suis allergique.","عندي حساسية."],["C'est tout droit.","إنه على طول."]]],
+["Votre carte n'est pas encore prête. Voici un récépissé.","بطاقتك ليست جاهزة بعد. هذا وصل مؤقت.",[["Merci. Quand est-ce que la carte sera prête ?","شكراً. متى ستكون البطاقة جاهزة؟"],["Merci, je paie en espèces.","شكراً، أدفع نقداً."],["Bon appétit !","بالهناء والشفاء!"]]]]},
+{t:"Sécurité sociale et aides",a:"الضمان الاجتماعي والمساعدات",P:[
+["l'Assurance maladie, la Sécurité sociale","التأمين الصحي، الضمان الاجتماعي"],
+["le numéro de sécurité sociale","رقم الضمان الاجتماعي"],
+["l'attestation de droits","شهادة الحقوق","وثيقة تثبت أنك مؤمَّن صحياً."],
+["Je voudrais m'inscrire.","أريد أن أسجّل نفسي."],
+["la CAF","صندوق المنح العائلية","يدفع بعض المساعدات، مثل مساعدة السكن."],
+["la caisse de retraite","صندوق التقاعد"],
+["le remboursement","التعويض (استرجاع المصاريف)"],
+["Mon dossier est en attente.","ملفي قيد الانتظار."],
+["Connectez-vous à votre espace personnel.","ادخل إلى حسابك الشخصي على الإنترنت."],
+["l'identifiant et le mot de passe","اسم المستخدم وكلمة السر"],
+["Vous pouvez l'imprimer, s'il vous plaît ?","هل يمكنك طباعتها من فضلك؟"],
+["Je n'ai pas d'ordinateur.","ليس عندي حاسوب."]],
+Q:[
+["Vous avez déjà un numéro de sécurité sociale ?","هل عندك رقم ضمان اجتماعي؟",[["Non, pas encore. Je voudrais m'inscrire.","لا، ليس بعد. أريد أن أسجّل نفسي."],["Oui, deux croissants.","نعم، قطعتا كرواسون."],["Non, je n'ai pas froid.","لا، لا أشعر بالبرد."]]],
+["Vous trouverez l'attestation sur votre espace personnel.","ستجد الشهادة في حسابك الشخصي.",[["Je n'ai pas d'ordinateur. Vous pouvez l'imprimer ?","ليس عندي حاسوب. هل يمكنك طباعتها؟"],["Je descends ici.","أنزل هنا."],["Le bus est en retard.","الحافلة متأخرة."]]],
+["Le remboursement arrive dans cinq jours.","التعويض يصل بعد خمسة أيام.",[["D'accord, dans cinq jours. Merci.","حسناً، بعد خمسة أيام. شكراً."],["D'accord, dans quinze jours. Merci.","حسناً، بعد خمسة عشر يوماً. شكراً."],["C'est fermé le lundi.","إنه مغلق يوم الاثنين."]],"انتبه للأرقام: cinq (5) ≠ quinze (15)."]]},
+{t:"Banque et La Poste",a:"البنك والبريد",P:[
+["Je voudrais ouvrir un compte.","أريد فتح حساب."],
+["Je voudrais retirer de l'argent.","أريد سحب المال."],
+["le distributeur de billets","الموزّع الآلي للنقود"],
+["Tapez votre code.","أدخل رقمك السري."],
+["un virement","تحويل بنكي"],
+["le RIB","كشف الهوية البنكية (رقم الحساب)","يطلبونه لكل دفع أو تحويل: التقاعد، الكراء، المساعدات…"],
+["Une pièce d'identité, s'il vous plaît.","وثيقة هوية من فضلك."],
+["Je voudrais envoyer ce colis en Algérie.","أريد إرسال هذا الطرد إلى الجزائر."],
+["Combien ça coûte pour l'Algérie ?","كم يكلّف إلى الجزائر؟"],
+["une lettre recommandée avec accusé de réception","رسالة مضمونة مع إشعار بالاستلام"],
+["J'ai reçu un avis de passage.","وصلني إشعار مرور.","يعني أن ساعي البريد مرّ ولم يجدك: الطرد ينتظرك في مكتب البريد."]],
+Q:[
+["Vous avez une pièce d'identité ?","هل عندك وثيقة هوية؟",[["Oui, voici mon passeport.","نعم، هذا جواز سفري."],["Oui, un café.","نعم، قهوة."],["Non, il fait beau.","لا، الجو جميل."]]],
+["Vous l'envoyez en recommandé ?","هل ترسلها مضمونة؟",[["Oui, avec accusé de réception.","نعم، مع إشعار بالاستلام."],["Non, je n'ai pas faim.","لا، لست جائعاً."],["Oui, à gauche.","نعم، على اليسار."]]],
+["Pour retirer le colis, il faut l'avis de passage et une pièce d'identité.","لاستلام الطرد، يلزم إشعار المرور ووثيقة هوية.",[["D'accord, je reviens avec l'avis et mon passeport.","حسناً، سأعود بالإشعار وجواز سفري."],["D'accord, je reviens avec une baguette.","حسناً، سأعود بخبزة."],["Je suis perdu, c'est loin ?","أنا تائه، هل هو بعيد؟"]]]]},
+{t:"Au téléphone",a:"على الهاتف",P:[
+["Allô ?","ألو؟"],
+["Qui est à l'appareil ?","مَن المتكلم؟"],
+["C'est {p} à l'appareil.","معك {p}."],
+["Je voudrais parler à mon fils. / à ma fille.","أريد أن أكلّم ابني. / ابنتي."],
+["Ne quittez pas.","ابقَ على الخط."],
+["Je vous entends mal.","لا أسمعك جيداً."],
+["Pouvez-vous parler plus fort ?","هل يمكنك أن تتكلم بصوت أعلى؟"],
+["Je vous rappelle plus tard.","سأعيد الاتصال بك لاحقاً."],
+["Tapez 1. Tapez étoile. Tapez dièse.","اضغط 1. اضغط النجمة (*). اضغط المربّع (#).","في الرسائل الآلية."],
+["Laissez un message après le bip.","اترك رسالة بعد الصافرة."],
+["Je vous passe quelqu'un qui parle mieux français.","سأعطيك شخصاً يتكلم الفرنسية أحسن."],
+["Je ne donne jamais mes codes par téléphone.","لا أعطي أبداً أرقامي السرية عبر الهاتف.","البنك والإدارة لا يطلبون أبداً رقمك السري عبر الهاتف."]],
+Q:[
+["Allô, bonjour ! C'est le cabinet médical. Je confirme votre rendez-vous demain à 10 h.","ألو، مرحباً! هنا العيادة الطبية. أؤكد موعدك غداً على الساعة 10.",[["Oui, demain à dix heures. Merci.","نعم، غداً على العاشرة. شكراً."],["Non, je descends ici.","لا، أنزل هنا."],["Un ticket, s'il vous plaît.","تذكرة من فضلك."]]],
+["Bonjour, ici votre banque. Donnez-moi votre code secret, s'il vous plaît.","مرحباً، هنا بنكك. أعطني رقمك السري من فضلك.",[["Non ! Je ne donne jamais mes codes par téléphone.","لا! لا أعطي أبداً أرقامي السرية عبر الهاتف."],["Oui, bien sûr, je vous le donne.","نعم طبعاً، سأعطيك إياه."],["D'accord, je vous l'envoie par SMS.","حسناً، سأرسله لك برسالة."]],"احتيال! البنك لا يطلب أبداً رقمك السري. أغلق الخط وأخبر عائلتك."],
+["Bonjour monsieur, c'est pour la livraison. Vous êtes chez vous cet après-midi ?","مرحباً سيدي، بخصوص التوصيل. هل أنت في البيت بعد الظهر؟",[["Oui, je suis à la maison cet après-midi.","نعم، أنا في البيت بعد الظهر."],["Oui, il fait beau cet après-midi.","نعم، الجو جميل بعد الظهر."],["Non, je n'ai pas d'allergie.","لا، ليست عندي حساسية."]]]]},
+{t:"Lire un courrier officiel",a:"قراءة رسالة إدارية",read:1,P:[
+["Madame, Monsieur,","سيدتي، سيدي، (بداية الرسالة)"],
+["Veuillez trouver ci-joint…","تجدون مرفقاً…"],
+["une convocation","استدعاء"],
+["Merci de vous présenter muni de votre passeport.","يُرجى الحضور مصحوباً بجواز سفرك."],
+["les pièces à fournir","الوثائق المطلوبة"],
+["à compléter et à renvoyer avant le 15 janvier","يُملأ ويُعاد إرساله قبل 15 جانفي"],
+["dans un délai de quinze jours","في أجل خمسة عشر يوماً"],
+["Votre demande a été acceptée.","تم قبول طلبكم."],
+["Votre demande a été refusée.","تم رفض طلبكم.","في هذه الحالة تذكر الرسالة عادةً طرق الطعن والآجال: اقرأها مع عائلتك بسرعة."],
+["sous peine de…","تحت طائلة… (وإلا…)"],
+["Veuillez agréer, Madame, Monsieur, l'expression de nos salutations distinguées.","تقبّلوا، سيدتي، سيدي، فائق التقدير والاحترام.","نهاية الرسالة: لا معلومات مهمة فيها."]],
+Q:[
+["« Merci de vous présenter le 3 février à 9 h, muni de votre passeport. »","« يُرجى الحضور يوم 3 فيفري على الساعة 9، مصحوباً بجواز سفرك. »",[["J'y vais le 3 février à 9 h, avec mon passeport.","أذهب يوم 3 فيفري على الساعة 9، مع جواز سفري."],["J'envoie mon passeport par la poste.","أرسل جواز سفري بالبريد."],["J'y vais le 9 février à 3 h.","أذهب يوم 9 فيفري على الساعة 3."]]],
+["« Formulaire à compléter et à renvoyer avant le 15 janvier. »","« استمارة تُملأ وتُعاد قبل 15 جانفي. »",[["Je le remplis et je le renvoie avant le 15 janvier.","أملؤها وأعيد إرسالها قبل 15 جانفي."],["J'attends le 15 janvier pour le lire.","أنتظر 15 جانفي لأقرأها."],["Je le garde à la maison.","أحتفظ بها في البيت."]]],
+["« Pièces à fournir : acte de naissance, justificatif de domicile. »","« الوثائق المطلوبة: شهادة الميلاد، إثبات السكن. »",[["Il faut donner l'acte de naissance et un justificatif de domicile.","يجب تقديم شهادة الميلاد وإثبات السكن."],["Il faut acheter des pièces.","يجب شراء قطع."],["Il faut payer quinze euros.","يجب دفع خمسة عشر يورو."]],"« pièce » هنا = وثيقة، وليست قطعة نقدية."]]}
+]},
+{t:"Discuter",a:"المحادثة",c:"#6f3fc0",L:[
+{t:"Parler de sa vie",a:"الحديث عن حياتك",P:[
+["Avant, je travaillais dans l'administration.","قبل، كنت أعمل في الإدارة."],
+["Maintenant, je suis à la retraite.","الآن أنا متقاعد."],
+["J'ai des enfants et des petits-enfants.","عندي أولاد وأحفاد."],
+["J'aime marcher le matin.","أحب المشي في الصباح."],
+["Je regarde les informations à la télé.","أشاهد الأخبار في التلفاز."],
+["Je vais à la mosquée le vendredi.","أذهب إلى المسجد يوم الجمعة."],
+["Pendant le ramadan, je jeûne.","في رمضان أصوم."],
+["L'Algérie me manque.","أشتاق إلى الجزائر."],
+["Je suis content d'être ici.","أنا سعيد بوجودي هنا."],
+["J'apprends le français tous les jours.","أتعلم الفرنسية كل يوم."],
+["Avant, je ne parlais pas français. Maintenant, je parle un peu.","قبل، لم أكن أتكلم الفرنسية. الآن أتكلم قليلاً."]],
+Q:[
+["Vous faisiez quoi comme travail en Algérie ?","ماذا كنت تعمل في الجزائر؟",[["Je travaillais dans l'administration.","كنت أعمل في الإدارة."],["Je prends le tram.","آخذ الترامواي."],["Deux comprimés par jour.","حبتان في اليوم."]]],
+["Vous aimez la France ?","هل تحب فرنسا؟",[["Oui, mais l'Algérie me manque un peu.","نعم، لكنني أشتاق قليلاً إلى الجزائر."],["Oui, à gauche.","نعم، على اليسار."],["Non, c'est fermé.","لا، إنه مغلق."]]],
+["Vous parlez bien français !","تتكلم الفرنسية جيداً!",[["Merci ! J'apprends tous les jours.","شكراً! أتعلم كل يوم."],["Je ne comprends pas, au revoir.","لا أفهم، مع السلامة."],["Ça fait trois euros.","المجموع ثلاثة يورو."]]]]},
+{t:"Le temps qu'il fait",a:"الطقس",P:[
+["Quel temps fait-il ?","كيف هو الطقس؟","انتبه: « le temps » = الطقس، أو الوقت."],
+["Il fait beau. / Il fait chaud. / Il fait froid.","الجو جميل. / الجو حار. / الجو بارد."],
+["Il pleut.","إنها تمطر."],
+["Il y a du vent.","هناك رياح."],
+["Il neige.","إنها تثلج."],
+["Il fait quinze degrés.","الحرارة خمس عشرة درجة."],
+["Prends un parapluie !","خذ مظلّة!"],
+["Mets ton manteau, il fait froid dehors.","البس معطفك، الجو بارد في الخارج."],
+["Demain, il va faire beau.","غداً سيكون الجو جميلاً."],
+["l'hiver, le printemps, l'été, l'automne","الشتاء، الربيع، الصيف، الخريف"],
+["En Algérie, il fait plus chaud !","في الجزائر الجو أحرّ!"]],
+Q:[
+["Quel temps il fait aujourd'hui ?","كيف هو الطقس اليوم؟",[["Il pleut. Prends un parapluie !","إنها تمطر. خذ مظلة!"],["Il est dix heures.","الساعة العاشرة."],["C'est mardi.","اليوم الثلاثاء."]],"« le temps » هنا = الطقس، وليس الساعة."],
+["Il fait froid, hein ?","الجو بارد، أليس كذلك؟",[["Oui ! En Algérie, il fait plus chaud.","نعم! في الجزائر الجو أحرّ."],["Oui, j'ai faim.","نعم، أنا جائع."],["Non, je descends.","لا، أنا نازل."]]],
+["Demain, il va neiger.","غداً ستثلج.",[["Alors je vais mettre mon manteau.","إذن سألبس معطفي."],["Alors je vais à la plage.","إذن سأذهب إلى البحر."],["Ce sera tout.","هذا كل شيء."]]]]},
+{t:"Inviter, accepter, donner son avis",a:"الدعوة والقبول والرأي",P:[
+["Tu viens manger à la maison dimanche ?","هل تأتي للأكل عندنا يوم الأحد؟"],
+["Oui, avec plaisir, merci !","نعم، بكل سرور، شكراً!"],
+["Désolé, je ne peux pas.","آسف، لا أستطيع."],
+["Une autre fois, inch'Allah.","مرة أخرى إن شاء الله."],
+["Je préfère le thé.","أفضّل الشاي."],
+["Ça me plaît beaucoup.","يعجبني كثيراً."],
+["Qu'est-ce que vous en pensez ?","ما رأيك في هذا؟"],
+["À mon avis, c'est une bonne idée.","في رأيي، هذه فكرة جيدة."],
+["Je suis d'accord. / Je ne suis pas d'accord.","أنا موافق. / لست موافقاً."],
+["Ça dépend.","حسب الحالة."],
+["Bon appétit !","بالهناء والشفاء!"],
+["Bonne fête de l'Aïd !","عيد مبارك!"]],
+Q:[
+["On fait un couscous samedi. Vous venez ?","سنحضّر الكسكس يوم السبت. هل تأتي؟",[["Avec plaisir ! Merci beaucoup.","بكل سرور! شكراً جزيلاً."],["Non, il fait quinze degrés.","لا، الحرارة خمس عشرة درجة."],["Le bus est en retard.","الحافلة متأخرة."]]],
+["Vous préférez le thé ou le café ?","هل تفضّل الشاي أم القهوة؟",[["Je préfère le thé, merci.","أفضّل الشاي، شكراً."],["Oui.","نعم."],["Je préfère le lundi.","أفضّل يوم الاثنين."]],"عندما يكون السؤال « هذا أو ذاك؟ » لا نجيب بـ « oui »، بل نختار."],
+["Bon appétit !","بالهناء والشفاء!",[["Merci, vous aussi !","شكراً، وأنت أيضاً!"],["Bonne nuit !","تصبح على خير!"],["De rien, c'est combien ?","العفو، بكم هذا؟"]]]]}
+]}
+];
+
+/* ===================== OUTILS ===================== */
+const L=[];S.forEach((s,si)=>s.L.forEach(l=>{l.si=si;l.n=L.length;L.push(l)}));
+const STEPS=[["learn","Apprendre","تعلّم","book","Découvrir les phrases une par une"],["listen","Écouter","استمع وافهم","ear","Écouter et trouver le sens"],["reply","Répondre","أجب","chat","Choisir la bonne réponse"],["say","Dire","قل بالفرنسية","mic","Dire la phrase en français"]];
+const INT=[1,1,2,4,7,15,30];
+const KEY="papa-fr-v1";
+const I={spk:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.4a8 8 0 0 1 0 11.2"/>',
+book:'<path d="M3 5.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8v13c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8z"/><path d="M12 6.3v13"/>',
+ear:'<path d="M6.5 9a5.5 5.5 0 0 1 11 0c0 3.4-3.3 4.4-3.3 7.6a3 3 0 0 1-5.6 1.4"/><path d="M9.6 9.2a2.4 2.4 0 0 1 4.8 0c0 1.4-1.2 1.8-1.6 2.8"/>',
+chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',prev:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',
+rep:'<path d="M4.5 12a7.5 7.5 0 0 1 13-5.1M19.5 12a7.5 7.5 0 0 1-13 5.1"/><path d="M18 3.5v4h-4M6 20.5v-4h4"/>',
+eur:'<path d="M17.5 6.6A6.6 6.6 0 1 0 17.5 17.4"/><path d="M4 10.3h9M4 13.7h9"/>',
+card:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h7M7 14h10"/>'};
+const ic=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+I[n]+'</svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const main=document.getElementById("app");
+
+let st=null,view="accueil",sess=null,resetAsk=false;
+function def(){return{v:1,p:{},l:{},days:[],set:{rate:.85,voice:"",fs:1,name:"",city:"",cname:"",cphone:"",addr:""}}}
+function merge(o){const d=def();if(!o||o.v!==1)return d;return{v:1,p:o.p||{},l:o.l||{},days:Array.isArray(o.days)?o.days:[],set:Object.assign(d.set,o.set||{})}}
+function load(){try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function touch(){const t=today();if(!st.days.includes(t))st.days.push(t)}
+function applyFs(){document.documentElement.style.fontSize=[100,112.5,125][(st.set.fs||1)-1]+"%"}
+
+const nb=s=>s.replace(/ ([?!:;»])/g," $1").replace(/« /g,"« ");
+function fill(s){const n=(st.set.name||"").trim()||"Ahmed",c=(st.set.city||"").trim();return s.replace(/\{p\}/g,n).replace(/\{v\}/g,c?"à "+c:"en France").replace(/\{va\}/g,c?"في "+c:"في فرنسا")}
+const FR=s=>esc(nb(fill(s)));
+const AR=s=>esc(fill(s));
+const spoken=s=>fill(s).replace(/…/g,"").replace(/[«»]/g,"").replace(/\.?\s+\/\s+/g,". ").trim();
+let toastT=0;
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),4000)}
+
+/* ===================== VOIX ===================== */
+const hasSS="speechSynthesis" in window;
+let frV=[],tts=null,curBtn=null,warned=false;
+function vScore(v){const l=(v.lang||"").replace("_","-").toLowerCase();return(l==="fr-fr"?10:0)+(/google|enhanced|premium|natural|neural/i.test(v.name)?3:0)+(v.localService?1:0)}
+function loadV(){if(!hasSS)return;try{frV=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang||"")).sort((a,b)=>vScore(b)-vScore(a))}catch(e){frV=[]}const sel=document.getElementById("voice");if(sel)sel.innerHTML=voiceOpts()}
+if(hasSS){loadV();try{speechSynthesis.addEventListener("voiceschanged",loadV)}catch(e){speechSynthesis.onvoiceschanged=loadV}}
+function voice(){return frV.find(v=>v.name===st.set.voice)||frV[0]||null}
+function voiceOpts(){if(!frV.length)return'<option value="">Voix française par défaut</option>';return frV.map(v=>'<option value="'+esc(v.name)+'"'+(voice()===v?" selected":"")+">"+esc(v.name+" ("+v.lang+")")+"</option>").join("")}
+function stopSay(){try{if(hasSS)speechSynthesis.cancel()}catch(e){}try{if(tts)tts.stop()}catch(e){}if(curBtn){curBtn.classList.remove("on");curBtn=null}}
+function say(text,slow,btn){
+  const t=spoken(text);if(curBtn){curBtn.classList.remove("on");curBtn=null}try{if(tts)tts.stop()}catch(e){}
+  const rate=slow?Math.max(.5,st.set.rate-.3):st.set.rate;
+  if(btn){btn.classList.add("on");curBtn=btn}
+  const done=()=>{if(btn)btn.classList.remove("on");if(curBtn===btn)curBtn=null};
+  if(hasSS&&(frV.length||!tts)){
+    try{const u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";const v=voice();if(v)u.voice=v;u.rate=rate;u.onend=done;u.onerror=done;
+      const sp=()=>{try{speechSynthesis.speak(u)}catch(e){done()}};
+      if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(sp,80)}else sp();
+      setTimeout(done,Math.max(4000,t.length*170/rate));
+      if(!frV.length&&!warned){warned=true;setTimeout(()=>{if(!frV.length)toast("Astuce : installez la voix française dans les réglages du téléphone (synthèse vocale).")},1500)}
+      return}catch(e){}
+  }
+  if(tts){tts.speak(t,{language:"fr",rate:Math.max(.7,Math.min(1.5,rate))}).catch(()=>{}).then(done);return}
+  done();toast("Pas de voix française sur cet appareil · لا يوجد صوت فرنسي في هذا الجهاز");
+}
+(async()=>{try{const c=window.claude;if(c&&c.use){const t=await c.use("tts");if(t)tts=t}}catch(e){}})();
+const sayBtns=(t,main)=>'<button class="say'+(main?" main":"")+'" data-say="'+esc(fill(t))+'">'+ic("spk")+' Écouter <span class="ar">استمع</span></button><button class="say" data-say="'+esc(fill(t))+'" data-slow="1">'+ic("spk")+' Lentement <span class="ar">ببطء</span></button>';
+
+/* ===================== PROGRESSION ===================== */
+const done=(n,k)=>st.l[n]&&st.l[n][k]!=null;
+const stepsDone=n=>STEPS.filter(([k])=>done(n,k)).length;
+function nextLesson(){for(const l of L)if(stepsDone(l.n)<4)return l.n;return L.length-1}
+const dots=n=>'<span class="dots">'+STEPS.map(([k])=>'<i class="'+(done(n,k)?"on":"")+'"></i>').join("")+"</span>";
+function markSeen(id){if(!st.p[id])st.p[id]={l:0,d:today()+1}}
+function grade(id,ok){const p=st.p[id]||{l:0,d:0};if(ok){p.l=Math.min(p.l+1,6);p.d=today()+INT[p.l]}else{p.l=0;p.d=today()+1}st.p[id]=p}
+const byId=id=>{const[n,i]=id.split(".").map(Number);return L[n]?L[n].P[i]:null};
+const dueIds=()=>{const t=today();return Object.keys(st.p).filter(id=>byId(id)&&st.p[id].d<=t)};
+
+/* ===================== VUES ===================== */
+function home(){
+  const nx=nextLesson(),l=L[nx],s=S[l.si],due=dueIds().length,seen=Object.keys(st.p).length,known=Object.values(st.p).filter(x=>x.l>=3).length,dd=st.days.length;
+  const h=new Date().getHours(),nm=(st.set.name||"").trim(),eve=h>=18||h<4;
+  return '<section class="band hero"><div class="wrap hgrid"><div class="next hi">'+
+  "<h1>"+(eve?"Bonsoir":"Bonjour")+(nm?" "+esc(nm):"")+" !</h1><p class=\"h-ar ar\">"+(eve?"مساء الخير":"صباح الخير")+"</p>"+
+  '<p class="kick">'+(seen?"Votre prochaine leçon":"Pour commencer")+' <span class="ar">'+(seen?"درسك القادم":"لنبدأ")+"</span></p>"+
+  '<a class="plaque" href="#lecon-'+(nx+1)+'"><span class="pl-top">Ligne '+(l.si+1)+" · "+esc(s.t)+" · Leçon "+(nx+1)+'</span><span class="pl-t">'+esc(l.t)+'</span><span class="pl-a ar">'+esc(l.a)+"</span>"+dots(nx)+"</a>"+
+  '<button class="btn big acc" data-act="go" data-h="lecon-'+(nx+1)+'">'+(seen?"Continuer":"Commencer")+' <span class="ar">'+(seen?"تابع":"ابدأ")+"</span> "+ic("next")+"</button></div>"+
+  '<div class="side">'+
+  '<button class="tile'+(due?" due":"")+'" data-act="go" data-h="revision">'+ic("rep")+"<span><b>Révision du jour</b><span class=\"ar\">مراجعة اليوم</span><small>"+(due?due+" phrase"+(due>1?"s":"")+" à revoir":seen?"Rien à revoir aujourd’hui":"Après la première leçon")+"</small></span></button>"+
+  '<button class="tile" data-act="go" data-h="chiffres">'+ic("eur")+'<span><b>Chiffres à l’oreille</b><span class="ar">الأرقام بالسمع</span><small>Prix, heures, téléphones</small></span></button>'+
+  '<button class="tile" data-act="go" data-h="aide">'+ic("card")+'<span><b>Carte d’aide</b><span class="ar">بطاقة المساعدة</span><small>À montrer en cas de besoin</small></span></button>'+
+  '<p class="stats"><b>'+seen+"</b> phrases vues · <b>"+known+"</b> bien connues · <b>"+dd+"</b> jour"+(dd>1?"s":"")+" d’entraînement</p></div></div></section>"+
+  '<section class="band path"><div class="wrap"><h2>Le parcours <span class="ar">المسار</span></h2>'+
+  '<p class="lead">Chaque leçon a 4 étapes : apprendre, écouter, répondre, dire. On avance à son rythme, tout reste ouvert. <span class="ar">كل درس فيه 4 خطوات: تعلّم، استمع، أجب، قل. تقدّم حسب سرعتك.</span></p>'+
+  '<div class="lines">'+S.map((s,si)=>'<section class="line" style="--c:'+s.c+'"><h3><span class="pill">Ligne '+(si+1)+"</span> "+esc(s.t)+' <span class="ar">'+esc(s.a)+"</span></h3><ol>"+
+    s.L.map(l=>{const k=stepsDone(l.n),cls=k===4?"done":l.n===nx?"cur":"";return'<li class="'+cls+'"><a href="#lecon-'+(l.n+1)+'"><i class="stn">'+(k===4?ic("check"):"")+'</i><span class="nm"><b>'+(l.n+1)+". "+esc(l.t)+'</b><span class="ar">'+esc(l.a)+"</span></span>"+dots(l.n)+"</a></li>"}).join("")+"</ol></section>").join("")+
+  "</div></div></section>";
+}
+function lessonView(n){
+  const l=L[n],s=S[l.si],ls=st.l[n]||{},nk=STEPS.find(([k])=>ls[k]==null);
+  return '<section class="band lhead" style="--c:'+s.c+'"><div class="wrap"><button class="back" data-act="go" data-h="accueil">'+ic("prev")+' Parcours <span class="ar">المسار</span></button>'+
+  '<p class="kick">Ligne '+(l.si+1)+" · "+esc(s.t)+" · Leçon "+(n+1)+" sur "+L.length+"</p><h1>"+esc(l.t)+'</h1><p class="h-ar ar">'+esc(l.a)+"</p></div></section>"+
+  '<section class="band" style="--c:'+s.c+'"><div class="wrap lgrid"><div class="steps">'+
+  (nk?'<button class="btn big acc" data-act="step" data-k="'+nk[0]+'" data-n="'+n+'">Commencer : '+nk[1]+' <span class="ar">ابدأ: '+nk[2]+"</span> "+ic("next")+"</button>"
+     :'<button class="btn big acc" data-act="golesson" data-n="'+(n+1<L.length?n+1:n)+'">'+(n+1<L.length?"Leçon suivante":"Dernière leçon terminée")+' <span class="ar">'+(n+1<L.length?"الدرس التالي":"أكملت كل الدروس")+"</span> "+ic("next")+"</button>")+
+  STEPS.map(([k,f,a,icn,d])=>{const v=ls[k],sc=(k==="listen"||k==="reply"||k==="say")&&v!=null?" · "+v+" %":"";return'<button class="step'+(v!=null?" ok":"")+(nk&&nk[0]===k?" nx":"")+'" data-act="step" data-k="'+k+'" data-n="'+n+'">'+ic(icn)+"<span><b>"+f+'</b><span class="ar">'+a+"</span><small>"+d+sc+'</small></span><i class="ck">'+(v!=null?ic("check"):"")+"</i></button>"}).join("")+
+  '</div><div class="plist"><h2>Les phrases <span class="ar">الجمل</span></h2><ul>'+
+  l.P.map(p=>'<li><button class="say sm" data-say="'+esc(fill(p[0]))+'" aria-label="Écouter">'+ic("spk")+'</button><div><p class="fr" lang="fr">'+FR(p[0])+'</p><p class="ar">'+AR(p[1])+"</p>"+(p[2]?'<p class="tip ar">'+AR(p[2])+"</p>":"")+"</div></li>").join("")+
+  "</ul></div></div></section>";
+}
+function reviewView(){
+  const due=dueIds().length,seen=Object.keys(st.p).length,lv=[0,0,0];
+  Object.values(st.p).forEach(p=>lv[p.l>=3?2:p.l>=1?1:0]++);const mx=Math.max(1,...lv);
+  return '<section class="band"><div class="wrap narrow"><button class="back" data-act="go" data-h="accueil">'+ic("prev")+' Accueil <span class="ar">الرئيسية</span></button>'+
+  '<h1>Révision du jour <span class="ar">مراجعة اليوم</span></h1>'+
+  '<p class="lead">Les phrases reviennent au bon moment : souvent quand elles sont difficiles, plus rarement quand vous les connaissez. <span class="ar">الجمل تعود في الوقت المناسب: كثيراً إن كانت صعبة، وقليلاً إن كنت تعرفها.</span></p>'+
+  '<div class="bars">'+[["Nouvelles","جديدة"],["En cours","قيد التعلّم"],["Bien connues","معروفة جيداً"]].map((x,i)=>'<div class="br"><span>'+x[0]+'<span class="ar">'+x[1]+'</span></span><div class="bt"><i style="width:'+lv[i]/mx*100+'%"></i></div><b>'+lv[i]+"</b></div>").join("")+"</div>"+
+  (due?'<button class="btn big acc" data-act="rev">Réviser '+Math.min(due,12)+" phrase"+(due>1?"s":"")+' <span class="ar">راجع الآن</span> '+ic("next")+"</button>"
+   :seen?'<p class="note">Rien à revoir aujourd’hui. Revenez demain ! <span class="ar">لا شيء للمراجعة اليوم. عد غداً!</span></p><button class="btn big ghost" data-act="rev" data-force="1">Réviser quand même <span class="ar">راجع رغم ذلك</span></button>'
+   :'<p class="note">Commencez d’abord une leçon. <span class="ar">ابدأ أولاً بدرس.</span></p><button class="btn big acc" data-act="go" data-h="lecon-1">Leçon 1 <span class="ar">الدرس الأول</span></button>')+
+  "</div></section>";
+}
+function numbersView(){
+  const K=[["prix","Les prix","الأسعار","12,50 €"],["heure","Les heures","الساعات","14 h 30"],["tel","Les téléphones","أرقام الهاتف","06 72 15 …"],["nb","Les nombres","الأعداد","70 · 80 · 90"]];
+  return '<section class="band"><div class="wrap narrow"><button class="back" data-act="go" data-h="accueil">'+ic("prev")+' Accueil <span class="ar">الرئيسية</span></button>'+
+  '<h1>Chiffres à l’oreille <span class="ar">الأرقام بالسمع</span></h1>'+
+  '<p class="lead">Écoutez un prix, une heure ou un numéro, et choisissez le bon. C’est ce qu’on entend à la caisse, au téléphone, à la préfecture. <span class="ar">استمع إلى سعر أو ساعة أو رقم، واختر الصحيح. هذا ما تسمعه في الصندوق وعلى الهاتف وفي الإدارة.</span></p>'+
+  '<div class="kinds">'+K.map(k=>'<button class="tile" data-act="num" data-k="'+k[0]+'">'+ic("ear")+"<span><b>"+k[1]+'</b><span class="ar">'+k[2]+"</span><small>"+k[3]+"</small></span></button>").join("")+"</div>"+
+  '<button class="btn big acc" data-act="num" data-k="mix">Tout mélanger <span class="ar">الكل مختلط</span> '+ic("next")+"</button></div></section>";
+}
+const SOS=[["15","Samu","urgence médicale","الإسعاف الطبي"],["17","Police","","الشرطة"],["18","Pompiers","feu, accident","الحماية المدنية"],["112","Urgences","depuis tout téléphone","رقم الطوارئ الأوروبي"]];
+const HELP="Bonjour. Je parle un peu français. Parlez lentement, s'il vous plaît. Merci !";
+function helpView(){
+  const s=st.set,tel=(s.cphone||"").replace(/[^\d+]/g,"");
+  return '<section class="band"><div class="wrap narrow"><button class="back" data-act="go" data-h="accueil">'+ic("prev")+' Accueil <span class="ar">الرئيسية</span></button>'+
+  '<h1>Carte d’aide <span class="ar">بطاقة المساعدة</span></h1>'+
+  '<p class="lead">Montrez cet écran à la personne en face, ou appuyez sur « Écouter ». <span class="ar">أظهر هذه الشاشة للشخص الذي أمامك، أو اضغط على زر الاستماع.</span></p>'+
+  '<div class="plaque helpc"><p class="fr" lang="fr">'+FR(HELP)+'</p><p class="ar">مرحباً. أتكلم قليلاً من الفرنسية. تكلّم ببطء من فضلك. شكراً!</p></div>'+
+  '<div class="spk">'+sayBtns(HELP,true)+"</div>"+
+  '<div class="hc"><p lang="fr">En cas de problème, appelez :</p><p class="ar">في حالة مشكلة، اتصلوا بـ:</p><p class="big">'+(s.cname?esc(s.cname):"Nom : ____________")+'</p><p class="big">'+(s.cphone?(tel?'<a href="tel:'+esc(tel)+'">'+esc(s.cphone)+"</a>":esc(s.cphone)):"Tél. : __ __ __ __ __")+"</p></div>"+
+  '<div class="hc"><p lang="fr">Mon adresse :</p><p class="ar">عنواني:</p><p class="big">'+(s.addr?esc(s.addr):"____________________")+"</p></div>"+
+  (!(s.cname&&s.cphone&&s.addr)?'<button class="btn ghost" data-act="go" data-h="reglages" style="width:100%">Compléter la carte (pour la famille) <span class="ar">أكمل البطاقة</span></button>':"")+
+  '<h2>Numéros d’urgence <span class="ar">أرقام الطوارئ</span></h2><div class="sos">'+
+  SOS.map(x=>'<a href="tel:'+x[0]+'"><b>'+x[0]+"</b><span>"+x[1]+(x[2]?" · "+x[2]:"")+'</span><span class="ar">'+x[3]+"</span></a>").join("")+
+  '</div><p class="small">Appels gratuits, 24 h sur 24. <span class="ar">مكالمات مجانية، 24 ساعة على 24.</span></p></div></section>';
+}
+function settingsView(){
+  const s=st.set,seen=Object.keys(st.p).length,ld=L.filter(l=>stepsDone(l.n)===4).length;
+  const f=(id,lab,ph,type)=>'<label for="'+id+'">'+lab+'</label><input id="'+id+'" data-set="'+id+'" type="'+(type||"text")+'" value="'+esc(s[id]||"")+'" placeholder="'+ph+'" autocomplete="off">';
+  return '<section class="band"><div class="wrap narrow"><button class="back" data-act="go" data-h="accueil">'+ic("prev")+' Accueil <span class="ar">الرئيسية</span></button>'+
+  '<h1>Réglages <span class="ar">الإعدادات</span></h1><p class="lead">À remplir par la famille. Tout reste sur cet appareil.</p>'+
+  '<div class="fset"><h2>Voix <span class="ar">الصوت</span></h2><label for="voice">Voix française</label><select id="voice" data-set="voice">'+voiceOpts()+'</select>'+
+  '<label for="rate">Vitesse : <output id="rateo">'+Math.round(s.rate*100)+' %</output></label><input id="rate" data-set="rate" type="range" min="0.6" max="1.1" step="0.05" value="'+s.rate+'">'+
+  '<div class="row"><button class="say main" data-say="Bonjour ! Je parle un peu français.">'+ic("spk")+' Tester <span class="ar">جرّب</span></button></div></div>'+
+  '<div class="fset"><h2>Taille du texte <span class="ar">حجم الخط</span></h2><div class="seg">'+[1,2,3].map(k=>'<button data-act="fs" data-v="'+k+'" class="'+(s.fs==k?"on":"")+'" style="font-size:'+[1,1.2,1.4][k-1]+'rem" aria-label="Taille '+k+'">A</button>').join("")+"</div></div>"+
+  '<div class="fset"><h2>Personnaliser <span class="ar">تخصيص</span></h2><p class="small">Utilisé dans « Je m’appelle… » et « J’habite à… ».</p>'+f("name","Prénom","Ahmed")+f("city","Ville en France","Lyon")+"</div>"+
+  '<div class="fset"><h2>Carte d’aide <span class="ar">بطاقة المساعدة</span></h2>'+f("cname","Personne à appeler","Prénom de la personne")+f("cphone","Son téléphone","06 00 00 00 00","tel")+
+  '<label for="addr">Adresse du domicile</label><textarea id="addr" data-set="addr" rows="2" placeholder="Numéro, rue, code postal, ville">'+esc(s.addr||"")+"</textarea></div>"+
+  '<div class="fset"><h2>Progression <span class="ar">التقدّم</span></h2><p>'+seen+" phrases vues, "+ld+" leçon"+(ld>1?"s":"")+" terminée"+(ld>1?"s":"")+".</p>"+
+  (resetAsk?'<p><b>Tout effacer ? Cette action est définitive.</b></p><div class="row"><button class="btn acc" data-act="reset2">Oui, tout effacer</button><button class="btn ghost" data-act="reset0">Annuler</button></div>'
+   :'<div class="row"><button class="btn ghost" data-act="reset1">Remettre à zéro</button></div>')+
+  '</div><p class="small">La progression est enregistrée dans ce navigateur, sur cet appareil : utilisez toujours le même téléphone.</p></div></section>';
+}
+
+/* ===================== SÉANCES ===================== */
+function mcListen(n,i,pool){
+  const p=L[n].P[i],all=[...new Set(L[n].P.map(x=>x[1]).concat(pool||[]))].filter(a=>a!==p[1]);
+  const opts=shuffle([p[1]].concat(shuffle(all).slice(0,3)));
+  return{t:"mc",mode:"listen",fr:p[0],ar:p[1],note:p[2],opts:opts.map(a=>({ar:a})),c:opts.indexOf(p[1]),id:n+"."+i};
+}
+function mcReply(q,read){const o=shuffle(q[2].map(([f,a],j)=>({fr:f,ar:a,ok:j===0})));return{t:"mc",mode:"reply",read:!!read,fr:q[0],ar:q[1],note:q[3],opts:o,c:o.findIndex(x=>x.ok)}}
+function startStep(k,n){
+  const l=L[n];let items;
+  if(k==="learn")items=l.P.map((p,i)=>({t:"card",p,id:n+"."+i}));
+  else if(k==="listen")items=shuffle(l.P.map((p,i)=>i)).slice(0,10).map(i=>mcListen(n,i));
+  else if(k==="reply")items=shuffle(l.Q).map(q=>mcReply(q,l.read));
+  else items=shuffle(l.P.map((p,i)=>({t:"say",p,id:n+"."+i})));
+  begin({kind:k,n,items});
+}
+function startReview(force){
+  let ids=dueIds();if(!ids.length&&force)ids=Object.keys(st.p).filter(byId);
+  ids=shuffle(ids).slice(0,12);if(!ids.length)return;
+  const pool=Object.keys(st.p).map(byId).filter(Boolean).map(p=>p[1]);
+  begin({kind:"review",force,items:ids.map((id,k)=>{const[n,i]=id.split(".").map(Number);return k%2?{t:"say",p:L[n].P[i],id}:mcListen(n,i,pool)})});
+}
+/* chiffres */
+const U=["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize"],T={20:"vingt",30:"trente",40:"quarante",50:"cinquante",60:"soixante"};
+function nw(n){if(n<17)return U[n];if(n<20)return"dix-"+U[n-10];if(n<70){const t=Math.floor(n/10)*10,u=n%10;return T[t]+(u===0?"":u===1?" et un":"-"+U[u])}if(n<80)return n===71?"soixante et onze":"soixante-"+nw(n-60);if(n<100)return"quatre-vingt"+(n===80?"s":"-"+nw(n-80));return String(n)}
+const TRAP={13:30,30:13,14:40,40:14,15:50,50:15,16:60,60:16,17:70,70:17,12:72,72:62,62:72,66:76,76:66,75:65,65:75,77:67,80:20,20:80,90:70,92:72,96:76,97:77,98:78,99:79,81:21,84:24,88:28,91:71,71:61,61:71};
+const HARD=[13,14,15,16,17,30,40,50,60,61,66,70,71,72,75,77,80,81,84,88,90,91,92,96,97,99];
+function confs(n,lo,hi){const out=[],add=x=>{if(x!=null&&x>=lo&&x<=hi&&x!==n&&!out.includes(x))out.push(x)};add(TRAP[n]);shuffle([n+10,n-10,n+1,n-1,+String(n).split("").reverse().join(""),n>=80?n-60:null,n>=60&&n<80?n+10:null]).forEach(add);return out}
+function numItem(kind){
+  if(kind==="mix")kind=pick(["prix","heure","tel","nb"]);
+  let ok,sp,wd,alts=[],rnd;
+  if(kind==="prix"){
+    const e=Math.random()<.6?pick(HARD):R(1,20),c=pick([0,0,10,20,30,40,50,60,70,80,90,15,13,14,16]),f=(e,c)=>e+(c?","+pad(c):"")+" €";
+    ok=f(e,c);sp=e+(e>1?" euros":" euro")+(c?" "+c:"");wd=nw(e)+(e>1?" euros":" euro")+(c?" "+nw(c):"");
+    confs(e,1,99).forEach(x=>alts.push(f(x,c)));if(c)confs(c,10,99).forEach(x=>alts.push(f(e,x)));rnd=()=>f(R(1,99),c);
+  }else if(kind==="heure"){
+    const h=R(7,20),m=pick([0,5,10,15,20,30,40,45,50]),f=(h,m)=>h+" h"+(m?" "+pad(m):"");
+    ok=f(h,m);sp=h+" heures"+(m?" "+m:"");wd=nw(h)+" heures"+(m?" "+nw(m):"");
+    [[h,TRAP[m]],[h>12?h-10:h+10,m],[h+1,m],[h-1,m],[h,m===30?15:30],[h,(m+10)%60]].forEach(([a,b])=>{if(b!=null&&a>=1&&a<=23&&b<60)alts.push(f(a,b))});rnd=()=>f(R(7,20),pick([0,15,30,45]));
+  }else if(kind==="tel"){
+    const p=[pad(pick([6,7,1])),...[0,1,2,3].map(()=>String(Math.random()<.5?pick(HARD):R(10,99)))],fm=q=>q.join(" ");
+    ok=fm(p);sp=p.join(", ");wd=p.map(x=>x[0]==="0"?"zéro "+nw(+x[1]):nw(+x)).join(", ");
+    for(let t=0;t<30&&alts.length<6;t++){const j=R(1,4),c=confs(+p[j],10,99)[t%3];if(c){const q=p.slice();q[j]=String(c);alts.push(fm(q))}}
+    rnd=()=>{const q=p.slice();q[R(1,4)]=String(R(10,99));return fm(q)};
+  }else{
+    const n=Math.random()<.7?pick(HARD):R(11,99);ok=String(n);sp=String(n);wd=nw(n);confs(n,1,99).forEach(x=>alts.push(String(x)));rnd=()=>String(R(11,99));
+  }
+  alts=[...new Set(alts)].filter(x=>x!==ok);
+  let ds=alts.length?[alts[0]].concat(shuffle(alts.slice(1))).slice(0,3):[];
+  for(let t=0;ds.length<3&&t<40;t++){const x=rnd();if(x!==ok&&!ds.includes(x))ds.push(x)}
+  const opts=shuffle([ok].concat(ds));
+  return{t:"mc",mode:"num",fr:sp,ok,wd,opts:opts.map(x=>({tx:x})),c:opts.indexOf(ok)};
+}
+function startNumbers(k){begin({kind:"num",k,items:Array.from({length:10},()=>numItem(k))})}
+
+function begin(s){
+  s.i=0;s.ok=0;s.ans=null;s.end=false;s.pushed=false;s.hash=view+"-ex";
+  stopSay();sess=s;touch();save();renderSess();
+  if(location.hash.slice(1)!==s.hash)location.hash=s.hash;else s.pushed=true;
+}
+function closeSess(){
+  if(!sess)return;stopSay();const s=sess;sess=null;
+  if(s.pushed&&location.hash.slice(1)===s.hash)history.back();else render();
+}
+function finish(s){
+  s.end=true;const N=s.items.length,pct=Math.round(s.ok/N*100);
+  if(s.n!=null){const ls=st.l[s.n]||(st.l[s.n]={});ls[s.kind]=s.kind==="learn"?100:Math.max(ls[s.kind]||0,pct)}
+  save();
+}
+function nextItem(){
+  const s=sess,it=s.items[s.i];if(it&&it.t==="card")markSeen(it.id);
+  s.i++;s.ans=null;if(s.i>=s.items.length)finish(s);renderSess();
+}
+function renderSess(){
+  const s=sess,N=s.items.length,it=s.items[s.i];
+  document.body.classList.add("insess");
+  const body=s.end?endHTML(s):it.t==="card"?cardHTML(it,s):it.t==="mc"?mcHTML(it,s):sayHTML(it,s);
+  main.innerHTML='<section class="sess"><div class="sbar"><button class="x" data-act="close" aria-label="Fermer">'+ic("x")+'</button><div class="prog"><i style="width:'+(s.end?100:s.i/N*100)+'%"></i></div><span class="cnt">'+(s.end?N:s.i+1)+" / "+N+'</span></div><div class="sbody">'+body+"</div></section>";
+  window.scrollTo(0,0);
+  if(!s.end&&s.ans==null&&(it.t==="card"||it.t==="mc"))say(it.t==="card"?it.p[0]:it.fr,false,main.querySelector(".say.main"));
+}
+function cardHTML(it,s){
+  const p=it.p,last=s.i===s.items.length-1;
+  return '<p class="ask">Écoutez et répétez à voix haute <span class="ar">استمع وكرّر بصوت مرتفع</span></p>'+
+  '<div class="plaque card"><p class="fr" lang="fr">'+FR(p[0])+'</p></div><div class="spk">'+sayBtns(p[0],true)+"</div>"+
+  '<p class="ar mean">'+AR(p[1])+"</p>"+(p[2]?'<p class="note ar">'+AR(p[2])+"</p>":"")+
+  (/\{p\}/.test(p[0])&&!(st.set.name||"").trim()?'<p class="hint">Mettez votre vrai prénom dans Réglages. <span class="ar">ضع اسمك الحقيقي في الإعدادات.</span></p>':"")+
+  '<div class="nav">'+(s.i?'<button class="btn ghost" data-act="prev">'+ic("prev")+' Précédent <span class="ar">السابق</span></button>':"")+
+  '<button class="btn acc" data-act="next">'+(last?"Terminer":"Suivant")+' <span class="ar">'+(last?"إنهاء":"التالي")+"</span> "+ic("next")+"</button></div>";
+}
+function mcHTML(it,s){
+  const a=s.ans,d=a!=null,right=d&&a===it.c;let head;
+  if(it.mode==="listen")head='<p class="ask">Écoutez. Que veut dire cette phrase ? <span class="ar">استمع: ماذا تعني هذه الجملة؟</span></p><div class="spk">'+sayBtns(it.fr,true)+'</div><div class="plaque card'+(d?"":" veil")+'"><p class="fr" lang="fr">'+(d?FR(it.fr):"? ? ?")+"</p></div>";
+  else if(it.mode==="num")head='<p class="ask">Écoutez et choisissez le bon <span class="ar">استمع واختر الصحيح</span></p><div class="spk">'+sayBtns(it.fr,true)+"</div>";
+  else head='<p class="ask">'+(it.read?"Le courrier dit :":"Quelqu’un vous dit :")+' <span class="ar">'+(it.read?"الرسالة تقول:":"شخص يقول لك:")+'</span></p><div class="bubble"><button class="say main sm" data-say="'+esc(fill(it.fr))+'" aria-label="Écouter">'+ic("spk")+'</button><div><p class="fr" lang="fr">'+FR(it.fr)+"</p>"+(d?'<p class="ar">'+AR(it.ar)+"</p>":"")+"</div></div>"+
+    '<p class="ask">'+(it.read?"Qu’est-ce qu’il faut faire ?":"Que répondez-vous ?")+' <span class="ar">'+(it.read?"ماذا يجب أن تفعل؟":"بماذا تجيب؟")+"</span></p>";
+  const opts='<div class="opts'+(it.mode==="num"?" num":"")+'">'+it.opts.map((o,j)=>{const cls=d?(j===it.c?" ok":j===a?" no":" dim"):"";
+    const inner=o.tx!=null?esc(o.tx):o.fr?'<span class="fr" lang="fr">'+FR(o.fr)+"</span>"+(d?'<span class="ar">'+AR(o.ar)+"</span>":""):'<span class="ar">'+AR(o.ar)+"</span>";
+    return'<button class="opt'+cls+'" data-act="ans" data-j="'+j+'"'+(d?" disabled":"")+">"+inner+"</button>"}).join("")+"</div>";
+  let fb="";
+  if(d){fb='<div class="fb '+(right?"good":"bad")+'"><p><b>'+(right?"Bravo !":"Pas tout à fait.")+'</b> <span class="ar">'+(right?"أحسنت!":"ليس تماماً.")+"</span></p>"+
+    (it.mode==="listen"?'<p class="ar">'+AR(it.ar)+"</p>":"")+
+    (it.mode==="num"?'<p class="fr">'+esc(it.ok)+'</p><p lang="fr">« '+esc(it.wd)+" »</p>":"")+
+    (it.note?'<p class="note ar">'+AR(it.note)+"</p>":"")+
+    '<button class="btn acc" data-act="next">Continuer <span class="ar">تابع</span> '+ic("next")+"</button></div>"}
+  return head+opts+fb;
+}
+function sayHTML(it,s){
+  const r=s.ans!=null;
+  return '<p class="ask">Comment dit-on en français ? <span class="ar">كيف تقول هذا بالفرنسية؟</span></p><p class="ar huge">'+AR(it.p[1])+"</p>"+
+  (r?'<div class="plaque card"><p class="fr" lang="fr">'+FR(it.p[0])+'</p></div><div class="spk">'+sayBtns(it.p[0],true)+"</div>"+
+     '<p class="ask">Vous le saviez ? <span class="ar">هل كنت تعرفها؟</span></p><div class="nav"><button class="btn ghost" data-act="rate" data-v="0">Pas encore <span class="ar">ليس بعد</span></button><button class="btn okb" data-act="rate" data-v="1">'+ic("check")+' Je savais <span class="ar">عرفتها</span></button></div>'
+   :'<p class="hint">Dites la phrase à voix haute, puis regardez la réponse. <span class="ar">قل الجملة بصوت مرتفع، ثم انظر إلى الجواب.</span></p><button class="btn big acc" data-act="reveal">Voir la réponse <span class="ar">اعرض الجواب</span></button>');
+}
+function endHTML(s){
+  const N=s.items.length,pct=Math.round(s.ok/N*100),q=s.kind!=="learn";
+  const m=!q?["Leçon découverte !","اكتشفت الدرس!"]:pct>=80?["Excellent !","ممتاز!"]:pct>=50?["Bien joué !","أحسنت!"]:["Ça viendra, continuez !","ستتحسّن، واصل!"];
+  let nx="";
+  if(s.n!=null){const ls=st.l[s.n]||{},nk=STEPS.find(([k])=>ls[k]==null);
+    nx=nk?'<button class="btn big acc" data-act="step" data-k="'+nk[0]+'" data-n="'+s.n+'">Étape suivante : '+nk[1]+' <span class="ar">الخطوة التالية: '+nk[2]+"</span> "+ic("next")+"</button>"
+      :s.n+1<L.length?'<button class="btn big acc" data-act="golesson" data-n="'+(s.n+1)+'">Leçon suivante <span class="ar">الدرس التالي</span> '+ic("next")+"</button>":""}
+  else nx='<button class="btn big acc" data-act="again">Encore une série <span class="ar">سلسلة أخرى</span> '+ic("rep")+"</button>";
+  return '<div class="end"><div class="medal">'+(q?"<b>"+s.ok+"</b><span>sur "+N+"</span>":ic("check"))+"</div><h2>"+m[0]+' <span class="ar">'+m[1]+"</span></h2>"+
+  (q&&pct<50?'<p>Refaire cette étape aide beaucoup. <span class="ar">إعادة هذه الخطوة تساعد كثيراً.</span></p>':"")+
+  '<div class="nav col">'+nx+(s.n!=null?'<button class="btn ghost" data-act="again">'+ic("rep")+' Recommencer <span class="ar">أعِد</span></button>':"")+'<button class="btn ghost" data-act="close">Retour <span class="ar">رجوع</span></button></div></div>';
+}
+
+/* ===================== NAVIGATION ===================== */
+function render(){
+  document.body.classList.remove("insess");
+  const m=/^lecon-(\d+)$/.exec(view);let h;
+  if(m&&L[m[1]-1])h=lessonView(m[1]-1);
+  else if(view==="revision")h=reviewView();
+  else if(view==="chiffres")h=numbersView();
+  else if(view==="aide")h=helpView();
+  else if(view==="reglages")h=settingsView();
+  else{view="accueil";h=home()}
+  main.innerHTML=h;window.scrollTo(0,0);
+}
+function route(){
+  let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  if(sess&&h===sess.hash){sess.pushed=true;return}
+  if(sess){stopSay();sess=null}
+  if(/-ex$/.test(h)){location.replace("#"+h.slice(0,-3));return}
+  if(h!=="reglages")resetAsk=false;
+  view=h||"accueil";render();
+}
+function go(h){if(location.hash.slice(1)===h){sess=null;route()}else location.hash=h}
+
+document.addEventListener("click",e=>{
+  const sb=e.target.closest("[data-say]");if(sb){e.preventDefault();say(sb.dataset.say,!!sb.dataset.slow,sb);return}
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act,s=sess;
+  if(a==="go")go(b.dataset.h);
+  else if(a==="step")startStep(b.dataset.k,+b.dataset.n);
+  else if(a==="golesson"){const n=+b.dataset.n;stopSay();sess=null;go("lecon-"+(n+1))}
+  else if(a==="ans"&&s&&s.ans==null){const it=s.items[s.i],j=+b.dataset.j,ok=j===it.c;s.ans=j;if(ok)s.ok++;if(it.id)grade(it.id,ok);save();renderSess()}
+  else if(a==="next"&&s)nextItem();
+  else if(a==="prev"&&s&&s.i>0){s.i--;s.ans=null;renderSess()}
+  else if(a==="reveal"&&s){s.ans="r";renderSess();say(s.items[s.i].p[0],false,main.querySelector(".say.main"))}
+  else if(a==="rate"&&s){const ok=b.dataset.v==="1",it=s.items[s.i];if(ok)s.ok++;grade(it.id,ok);save();nextItem()}
+  else if(a==="close")closeSess();
+  else if(a==="again"&&s){if(s.kind==="review")startReview(true);else if(s.kind==="num")startNumbers(s.k);else startStep(s.kind,s.n)}
+  else if(a==="rev")startReview(!!b.dataset.force);
+  else if(a==="num")startNumbers(b.dataset.k);
+  else if(a==="fs"){st.set.fs=+b.dataset.v;applyFs();save();render()}
+  else if(a==="reset1"){resetAsk=true;render()}
+  else if(a==="reset0"){resetAsk=false;render()}
+  else if(a==="reset2"){const keep=st.set;st=def();st.set=keep;resetAsk=false;save();render();toast("Progression remise à zéro.")}
+});
+document.addEventListener("input",e=>{
+  const k=e.target.dataset&&e.target.dataset.set;if(!k||!st)return;
+  if(k==="rate"){st.set.rate=+e.target.value;const o=document.getElementById("rateo");if(o)o.textContent=Math.round(st.set.rate*100)+" %"}
+  else st.set[k]=e.target.value;
+  save();
+});
+addEventListener("hashchange",route);
+
+function start(d){
+  st=merge(load()||(d&&d.st));applyFs();route();
+  try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>({st}))}catch(e){}
+}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
+}
+</script>
+</body>
+</html>
