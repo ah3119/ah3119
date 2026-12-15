@@ -1,81 +1,140 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Clone de voix polyvalent · Anglais</title><style>@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&family=Noto+Naskh+Arabic:wght@500;700&display=swap');
-@page{size:A4;margin:15mm 16mm}
-body{font-family:Inter,Arial,sans-serif;color:#15171C;font-size:11.5pt;line-height:1.5}
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Clone de voix · Anglais</title><style>@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap');
+@page{size:A4;margin:14mm 15mm 16mm}
+*{box-sizing:border-box}
+body{font-family:Inter,Arial,sans-serif;color:#15171C;font-size:10.8pt;line-height:1.48;margin:0}
 .head{background:#1B2433;color:#F3F5F8;padding:16px 18px;display:flex;gap:16px;align-items:center}
-.badge{width:52px;height:52px;border-radius:50%;background:conic-gradient(#3FA7A0 0 33%,#E9A23B 0 66%,#7C6FE0 0);display:flex;align-items:center;justify-content:center}
-.badge span{width:26px;height:26px;border-radius:50%;background:#1B2433}
-h1{font-family:'Space Grotesk';font-size:21pt;margin:0}
-.meta{font-family:'JetBrains Mono';font-size:9pt;color:#9FD8D3;letter-spacing:.5px;margin-top:3px}
-.box{border-left:5px solid #3FA7A0;background:#EEF6F5;padding:10px 14px;margin:12px 0}
-h2{font-family:'Space Grotesk';font-size:13.5pt;margin:18px 0 6px;color:#1B2433;border-bottom:2px solid #DDE3EA;padding-bottom:3px}
-li{margin:3px 0}.note{font-size:9.8pt;color:#555}
-table{border-collapse:collapse;width:100%;font-size:10pt;margin:6px 0}
-th,td{border:1px solid #D5DBE3;padding:5px 7px;text-align:left;vertical-align:top}
+.badge{width:54px;height:54px;border-radius:50%;background:conic-gradient(#3FA7A0 0 33%,#E9A23B 0 66%,#7C6FE0 0);display:flex;align-items:center;justify-content:center;flex:none}
+.badge span{width:30px;height:30px;border-radius:50%;background:#1B2433;color:#fff;font:700 11px 'JetBrains Mono';display:flex;align-items:center;justify-content:center}
+h1{font-family:'Space Grotesk';font-size:20pt;margin:0;line-height:1.1}
+.meta{font-family:'JetBrains Mono';font-size:8.6pt;color:#9FD8D3;letter-spacing:.4px;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.kpi{border:1px solid #D5DBE3;padding:8px 10px}
+.kpi b{display:block;font-family:'Space Grotesk';font-size:15pt;color:#1B2433}
+.kpi span{font-size:8.8pt;color:#5A6472;text-transform:uppercase;letter-spacing:.4px}
+.box{border-left:5px solid #3FA7A0;background:#EEF6F5;padding:9px 13px;margin:10px 0}
+h2{font-family:'Space Grotesk';font-size:13pt;margin:16px 0 6px;color:#1B2433;border-bottom:2px solid #DDE3EA;padding-bottom:3px;break-after:avoid}
+li{margin:2.5px 0}.note{font-size:9.4pt;color:#555}
+table{border-collapse:collapse;width:100%;font-size:9.6pt;margin:6px 0;break-inside:avoid}
+th,td{border:1px solid #D5DBE3;padding:4.5px 7px;text-align:left;vertical-align:top}
 th{background:#1B2433;color:#fff;font-weight:600}
-td:not(:first-child){font-family:'JetBrains Mono';white-space:nowrap}
-.read{page-break-before:always}
-.read p{font-size:16pt;line-height:1.7;margin:0 0 13px}
-.read .tag{font-family:'JetBrains Mono';font-size:9.5pt;color:#2E8A84;display:block;letter-spacing:.3px}
-.rtl p{font-family:'Noto Naskh Arabic',serif;font-size:18.5pt;line-height:2.05}
-.rtl .tag{font-family:'Noto Naskh Arabic','JetBrains Mono',serif;font-size:11pt}
-.ar{font-family:'Noto Naskh Arabic',serif;font-size:13pt}
-.choice{border:1px solid #D5DBE3;padding:8px 12px;margin:10px 0;font-size:10.5pt}
+td.m{font-family:'JetBrains Mono';white-space:nowrap}
+tr.me td{background:#FFF4DE;font-weight:700}
+.ar{font-family:'Noto Naskh Arabic',serif;font-size:12.5pt}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:9.4pt;margin:6px 0 10px;color:#333}
+.read{break-before:page}
+.para{break-inside:avoid;border-top:1px solid #E3E8EE;padding:9px 0 4px}
+.pmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:9pt}
+.num{font-family:'JetBrains Mono';font-weight:700;color:#fff;background:#1B2433;padding:1px 6px}
+.reg{font-family:'Space Grotesk';font-weight:700;font-size:10.5pt;color:#2E8A84}
+.chip{font-family:'JetBrains Mono';font-size:8.4pt;border:1px solid #CFD6DF;padding:1px 6px;color:#3A4350}
+.cons{font-size:9.4pt;color:#4A5361;font-style:italic;margin:3px 0 5px}
+.para p{font-size:15.5pt;line-height:1.65;margin:0}
+.rtl .para p{font-family:'Noto Naskh Arabic',serif;font-size:18pt;line-height:2}
+.ap{color:#B4531B;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:700}
+.ps{color:#7C6FE0;font-weight:700;margin:0 .25em}
+.sign{margin-top:14px;font-size:9.4pt;border:1px dashed #B9C2CE;padding:8px 12px}
 </style></head><body>
-<div class="head"><div class="badge"><span></span></div><div><h1>Clone de voix polyvalent · Anglais</h1>
-<div class="meta">TOUTES CHAÎNES · APPLIS · ENFANTS · SHORTS · NARRATION · ~322 MOTS · ≈ 2 MIN 30 À 3 MIN</div></div></div>
-<div class="box"><b>Fichier à exporter :</b> voix-universelle-EN.wav<br><b>Nom dans ElevenLabs :</b> Voix-Universelle-EN<br>
-Un enregistrement de référence pour Sakina Kids, Fortunes &amp; Ruines, IA vs Humains et tes futures applis. Texte à lire en anglais. Garde ton accent naturel : n&#x27;imite pas un Américain ou un Britannique, cherche la clarté et le rythme. Les étiquettes entre crochets sont en français et en anglais.</div>
-<div class="choice"><b>Un clone par langue ?</b> Oui, c'est recommandé. Le modèle multilingue peut faire parler ton clone français en anglais ou en arabe, mais il garde alors l'accent et la musique du français. Trois clones (FR, EN, AR), un par langue, donnent un rendu plus naturel. ❓ À confirmer par le test de la partie 6 : si le clone français parle bien anglais ou arabe, tu économises un enregistrement.</div>
+<div class="head"><div class="badge"><span>EN</span></div><div><h1>Clone de voix polyvalent · Anglais</h1>
+<div class="meta">FICHE D'ENREGISTREMENT · RÉGLAGES · TEXTE · TEMPS · INTONATION · SÉANCE 2/3</div></div></div>
+
+<div class="kpis">
+<div class="kpi"><b>2 min 28 s</b><span>Durée de lecture visée</span></div>
+<div class="kpi"><b>322 mots</b><span>13 paragraphes</span></div>
+<div class="kpi"><b>2.6 mots/s</b><span>Débit de base</span></div>
+<div class="kpi"><b>10–15 min</b><span>Temps de séance, reprises comprises</span></div>
+</div>
+<div class="box"><b>Fichier à exporter :</b> voix-universelle-EN.wav &nbsp;·&nbsp; <b>Nom dans ElevenLabs :</b> Voix-Universelle-EN<br>Garde ton accent naturel : n&#x27;imite ni un Américain ni un Britannique. Vise la clarté et le rythme. Les étiquettes sont en français et en anglais.</div>
 
 <h2>1 · Principe</h2>
-<p>Un clone instantané reproduit <b>la moyenne</b> de ce que tu lui donnes. Pour qu'il serve partout (chaînes, applis, enfants, shorts, narration), il faut un enregistrement <b>au centre</b> : ta voix naturelle et vivante, avec des variations <b>modérées</b>. Pas de cri, pas de chuchotement, pas de voix de personnage : un excès tire tout le clone de son côté.</p>
-<p>La variété (calme, énergique, sérieux) viendra ensuite du <b>texte</b> et des <b>réglages de génération</b> (partie 5), pas de l'enregistrement.</p>
+<p>Un clone instantané reproduit <b>la moyenne</b> de ce que tu enregistres. Pour qu'il serve partout (chaînes, applis, enfants, shorts, narration), lis <b>au centre</b> : ta voix naturelle et vivante, avec des variations modérées. Pas de cri, pas de chuchotement, pas de voix de personnage. La variété viendra ensuite des <b>réglages de génération</b> (partie 7).</p>
 
-<h2>2 · Réglages Audacity (une seule fois)</h2>
-<ol>
-<li><b>Micro</b> : barre « Périphérique » → ton micro (USB de préférence), canal <b>1 (Mono)</b>.</li>
-<li><b>Fréquence du projet</b> : <b>44 100 Hz</b> (en bas à gauche, ou Édition → Préférences → Qualité).</li>
-<li><b>Niveau</b> : pics entre <b>−12 et −6 dB</b>, jamais dans le rouge. On ajuste le gain du micro, pas la voix.</li>
-<li><b>Pièce</b> : calme, rideaux tirés, porte fermée, téléphone en silencieux, aucun ventilateur ni frigo. Une pièce avec des tissus sonne mieux qu'une pièce vide.</li>
-<li><b>Distance</b> : bouche à <b>15–20 cm</b>, légèrement de côté contre les « p » et « b » qui claquent.</li>
-<li><b>Tout en une seule session</b> : même jour, même micro, même distance, même pièce. Un mélange de prises différentes rend le clone instable.</li>
-</ol>
+<h2>2 · Plan de la séance (les 3 langues le même jour)</h2>
+<table><tr><th>Étape</th><th>Durée</th></tr><tr class=""><td>Réglages Audacity, test du niveau</td><td class="m">5 min</td></tr><tr class=""><td>🇫🇷 Français</td><td class="m">10 min</td></tr><tr class=""><td>Pause, eau</td><td class="m">5 min</td></tr><tr class="me"><td>🇬🇧 Anglais ← cette fiche</td><td class="m">10 min</td></tr><tr class=""><td>Pause</td><td class="m">5 min</td></tr><tr class=""><td>🇸🇦 Arabe (plus de reprises prévues)</td><td class="m">10–15 min</td></tr><tr class=""><td>Réécoute des 3 prises, reprises immédiates</td><td class="m">10 min</td></tr></table>
+<p class="note">Même pièce, même micro, même distance, même gain pour les 3 langues. <b>Une piste Audacity par langue</b> (Fichier → Nouveau). Garde la même énergie de base partout : si tu es plus timide en anglais ou plus solennel en arabe, les trois clones ne se ressembleront pas.</p>
 
-<h2>3 · Comment lire</h2>
+<h2>3 · Réglages Audacity</h2>
+<table>
+<tr><th>Réglage</th><th>Valeur</th><th>Où</th></tr>
+<tr><td>Micro</td><td class="m">USB, canal 1 (Mono)</td><td>Barre « Périphérique »</td></tr>
+<tr><td>Fréquence du projet</td><td class="m">44 100 Hz</td><td>En bas à gauche, ou Édition → Préférences → Qualité</td></tr>
+<tr><td>Niveau d'entrée</td><td class="m">pics −12 à −6 dB</td><td>Vumètre d'enregistrement. On règle le gain du micro, jamais la voix.</td></tr>
+<tr><td>Distance</td><td class="m">15–20 cm, de biais</td><td>Contre les « p » et « b » qui claquent</td></tr>
+<tr><td>Silence de départ</td><td class="m">3 s</td><td>Laisse 3 s sans parler au début de chaque piste (référence du bruit de fond)</td></tr>
+</table>
+<p class="note">Pièce : calme, rideaux tirés, porte fermée, téléphone en silencieux, ni ventilateur ni frigo. Un dressing ou une pièce avec des tissus sonne mieux qu'une pièce vide. Avant : de l'eau à température ambiante, ni lait ni café. Lis le texte une fois à voix haute, sans enregistrer.</p>
+
+<h2>4 · Comment lire</h2>
 <ul>
-<li><b>Ton de base</b> : toi qui expliques quelque chose à un ami intéressé. Naturel, clair, souriant.</li>
-<li><b>Les indications entre crochets</b> ([doux], [énergique]…) sont des <b>nuances</b>, pas des rôles. Reste toujours reconnaissable : +20 % d'énergie, pas +200 %.</li>
-<li><b>⏸</b> = courte pause d'une demi-seconde. Les nombres sont écrits en lettres pour fixer la prononciation.</li>
-<li><b>Erreur ?</b> Ne t'arrête pas : 2 secondes de silence, puis relis la phrase entière. Tu couperas ensuite.</li>
-<li><b>Avant</b> : un verre d'eau à température ambiante, ni lait ni café. Lis le texte une fois à voix haute pour t'échauffer, sans enregistrer.</li>
+<li><b>Chaque paragraphe</b> a son registre, sa durée visée, son débit et sa consigne d'intonation (page suivante).</li>
+<li><span class="ps">‖</span> = pause courte d'une demi-seconde. Dans les registres lents (grave, précis, doux), elle s'allonge à près d'une seconde.</li>
+<li><b class="ap">Mot souligné</b> = mot à appuyer : un peu plus fort et un peu plus long, sans le crier.</li>
+<li>Les <b>durées</b> sont des repères, pas un chrono. Mieux vaut 20 % plus lent et naturel que dans le temps et récité.</li>
+<li><b>Erreur ?</b> Ne t'arrête pas : 2 s de silence, puis relis tout le paragraphe. Tu couperas ensuite.</li>
+</ul>
+<h2>5 · Pièges de prononciation · Anglais</h2>
+<ul>
+<li><b>Le « th »</b> : langue entre les dents pour <i>the, this, three, that, thirty, thanks</i>. Ni « ze » ni « tree ».</li>
+<li><b>Accent tonique</b> : ar-ti-<b>FI</b>-cial in-<b>TEL</b>-li-gence · sta-<b>TIS</b>-tics · in-<b>STRUC</b>-tion · <b>MA</b>-gi-cal · sur-<b>PRISE</b> · com-<b>PLETE</b>-ly.</li>
+<li><b>Le « h » s'entend</b> : <i>hidden, hit, helps, how, honestly</i>… sauf <i>hour</i> et <i>honestly</i> où il est muet.</li>
+<li><b>Terminaisons en -ed</b> : <i>arrived, failed, tried</i> en « d » ; <i>stopped, checked, worked</i> en « t » ; <i>waited</i> en « id ».</li>
+<li><b>Contractions</b> (<i>let's, we'll, it's, that's, I'm</i>) : dis-les contractées, c'est ce qui rend la voix naturelle.</li>
+<li><b>Dates</b> : <i>seventeen eighty-nine</i>, <i>twenty twenty-six</i>, comme écrit.</li>
 </ul>
 
-<h2>4 · Après l'enregistrement</h2>
+<h2>6 · Après l'enregistrement</h2>
 <ol>
-<li>Coupe les erreurs, toux, respirations bruyantes et blancs de plus de 2 s (sélection → <b>Suppr</b>). Garde les respirations naturelles légères.</li>
-<li><b>Effets</b> : au maximum <b>Effet → Volume et compression → Normaliser à −1 dB</b>. Pas d'écho, pas d'égaliseur, pas de réduction de bruit agressive : le clone copierait le défaut.</li>
-<li><b>Vérifie la durée</b> : vise <b>2 min 30 à 3 min</b> de parole nette après nettoyage.</li>
-<li><b>Export</b> : Fichier → Exporter l'audio → <b>WAV</b> (ou MP3 192 kbit/s). Nom : <b>voix-universelle-EN.wav</b>.</li>
-<li><b>ElevenLabs</b> : Voices → Add a new voice → <b>Instant Voice Clone</b> → dépose le fichier → nom : <b>Voix-Universelle-EN</b> → coche la confirmation de droits.</li>
+<li>Coupe les erreurs, toux, bruits de bouche et blancs de plus de 2 s (sélection → <b>Suppr</b>). Garde les respirations naturelles légères.</li>
+<li><b>Effets</b> : seulement <b>Effet → Volume et compression → Normaliser à −1 dB</b>. Ni écho, ni égaliseur, ni réduction de bruit agressive : le clone copierait le défaut.</li>
+<li>Vérifie la durée : environ <b>2 min 21 s à 3 min 05 s</b> de parole nette.</li>
+<li><b>Export</b> : Fichier → Exporter l'audio → <b>WAV</b> (ou MP3 192 kbit/s) → <b>voix-universelle-EN.wav</b>.</li>
+<li><b>ElevenLabs</b> : Voices → Add a new voice → <b>Instant Voice Clone</b> → dépose le fichier → nom <b>Voix-Universelle-EN</b> → langue anglais → coche la confirmation de droits.</li>
 </ol>
-<p class="note">⚠️ Repères à vérifier dans la documentation ElevenLabs du moment : 1 à 3 minutes suffisent généralement pour un clone instantané, et davantage n'améliore pas forcément le résultat. Un clone professionnel demande beaucoup plus d'audio (souvent 30 min et plus) et une offre supérieure : pour lui, le meilleur matériau sera tes vraies narrations d'épisodes, pas une fiche.</p>
+<p class="note">⚠️ Repères à vérifier dans la documentation ElevenLabs du moment : 1 à 3 min suffisent généralement pour un clone instantané. Un clone professionnel demande bien plus d'audio (souvent 30 min et plus) et une offre supérieure ; ses meilleures sources seront tes vraies narrations d'épisodes.</p>
 
-<h2>5 · Réglages de génération par usage (points de départ)</h2>
+<h2>7 · Réglages de génération par usage (points de départ)</h2>
 <table>
 <tr><th>Usage</th><th>Stability</th><th>Similarity</th><th>Style</th><th>Speed</th></tr>
-<tr><td>Narration longue, documentaire (réglage déjà validé sur F&amp;R)</td><td>0,50</td><td>0,80</td><td>0,15</td><td>1,0</td></tr>
-<tr><td>Shorts énergiques, accroches</td><td>0,35–0,40</td><td>0,80</td><td>0,30–0,40</td><td>1,05–1,1</td></tr>
-<tr><td>Pédagogie, information, application</td><td>0,55–0,60</td><td>0,80</td><td>0,10</td><td>1,0</td></tr>
-<tr><td>Enfants, calme, douaas (Sakina)</td><td>0,65–0,70</td><td>0,80</td><td>0,05–0,10</td><td>0,90–0,95</td></tr>
+<tr><td>Narration longue, documentaire (validé sur F&amp;R)</td><td class="m">0,50</td><td class="m">0,80</td><td class="m">0,15</td><td class="m">1,00</td></tr>
+<tr><td>Shorts énergiques, accroches</td><td class="m">0,35–0,40</td><td class="m">0,80</td><td class="m">0,30–0,40</td><td class="m">1,05–1,10</td></tr>
+<tr><td>Pédagogie, information, application</td><td class="m">0,55–0,60</td><td class="m">0,80</td><td class="m">0,10</td><td class="m">1,00</td></tr>
+<tr><td>Enfants, calme, douaas (Sakina)</td><td class="m">0,65–0,70</td><td class="m">0,80</td><td class="m">0,05–0,10</td><td class="m">0,90–0,95</td></tr>
 </table>
-<p class="note">Modèle : <b>eleven_multilingual_v2</b> pour la stabilité ; speaker boost activé. ❓ Ces valeurs sont des hypothèses de départ, pas des règles officielles : on les cale par un test d'écoute. Les balises d'émotion du type [whispers] ou [excited] n'existent que sur certains modèles récents (⚠️ à vérifier).</p>
+<p class="note">Modèle <b>eleven_multilingual_v2</b>, speaker boost activé. ❓ Ces valeurs sont des hypothèses de départ, à caler à l'écoute : ce ne sont pas des règles officielles.</p>
 
-<h2>6 · Test de validation (5 min, avant toute production)</h2>
-<ol>
-<li>Génère ces 4 phrases avec les 4 réglages ci-dessus :<br><span>« Think you&#x27;re safe? Watch closely. »</span><br><span>« In nineteen twenty, in Boston, it all started with a promise. »</span><br><span>« Close your eyes, sweetheart, and breathe slowly. »</span><br><span>« The prompt is the instruction we give to the artificial intelligence. »</span></li>
-<li>Note chaque rendu de 1 à 5 : ressemblance, naturel, prononciation.</li>
-<li><b>Règle de décision</b> : si un usage reste sous 3/5 malgré les réglages, crée pour lui un <b>clone spécialisé</b> (même méthode, texte du seul registre concerné) au lieu de forcer le clone universel.</li>
-</ol>
+<h2>8 · Test de validation (5 min)</h2>
+<ol><li><span>« Think you&#x27;re safe? Watch closely. »</span></li><li><span>« In nineteen twenty, in Boston, it all started with a promise. »</span></li><li><span>« Close your eyes, sweetheart, and breathe slowly. »</span></li><li><span>« The prompt is the instruction we give to the artificial intelligence. »</span></li></ol>
+<p>Génère ces 4 phrases avec les 4 réglages, puis note chaque rendu de 1 à 5 : <b>ressemblance</b>, <b>naturel</b>, <b>prononciation</b>. Si un usage reste sous 3/5 malgré les réglages, crée un <b>clone spécialisé</b> pour cet usage plutôt que de forcer celui-ci.</p>
 
-<div class="read " dir="ltr" lang="en"><h2 dir="ltr" style="text-align:left">7 · Texte à lire</h2><p><span class="tag">[naturel · natural · intro]</span>Hi, and welcome. ⏸ My name is Alaa, and here, we take the time to really understand things. Simply. No fluff. ⏸ Get comfortable, let&#x27;s begin.</p><p><span class="tag">[conteur · storyteller]</span>Once upon a time, there was a small village, hidden between two mountains. ⏸ Every morning, an old man opened his shop, waved at the children… and waited. Nobody really knew for what. ⏸ Until the day a letter arrived.</p><p><span class="tag">[pédagogue · teacher]</span>So, how does it work? ⏸ An artificial intelligence is a program that learns from examples. We show it millions of texts, images or sounds, and it spots patterns. ⏸ The prompt is simply the instruction we give it. Nothing magical: statistics, a lot of computing, and a bit of cloud.</p><p><span class="tag">[énergique · hook]</span>Stop! ⏸ Think you&#x27;re safe? Watch closely. Thirty seconds. One question. And the answer will surprise you!</p><p><span class="tag">[précis · numbers and dates]</span>A few landmarks. ⏸ July fourteenth, seventeen eighty-nine. ⏸ Twenty twenty-six. ⏸ Three point five percent. ⏸ One thousand two hundred and fifty euros. ⏸ Ten thirty, seventy miles per hour, and twenty-four seven.</p><p><span class="tag">[doux · calm]</span>Now, let&#x27;s breathe slowly. ⏸ Close your eyes. The moon is full, the sky is quiet, and everyone is resting. ⏸ Good night, sweetheart. Tomorrow is a new day.</p><p><span class="tag">[sérieux · serious]</span>One important point. ⏸ The information presented here has been checked against public sources. If a mistake slipped through, we&#x27;ll fix it, and we&#x27;ll say so clearly.</p><p><span class="tag">[curieux · curious]</span>And you, what do you think? ⏸ Would you have done the same? Or would you have stopped before the end? ⏸ Honestly… I&#x27;m still asking myself that question.</p><p><span class="tag">[familier · casual]</span>Okay. ⏸ I&#x27;ll be honest with you: the first time, I completely failed. Like, really failed! ⏸ Anyway. We tried again, and this time, it worked.</p><p><span class="tag">[surpris · surprised]</span>Wait… ⏸ that&#x27;s impossible. All of that, in a single night? ⏸ Unbelievable.</p><p><span class="tag">[grave · tense]</span>And then, without warning, everything stopped. ⏸ No light. No sound. ⏸ Just silence.</p><p><span class="tag">[convaincant · call to action]</span>If this video taught you something, subscribe and hit the bell. ⏸ Share it with someone who needs it. It helps me a lot, and it&#x27;s free.</p><p><span class="tag">[chaleureux · warm]</span>Thanks for staying until the end. ⏸ Take care, and see you very soon.</p></div>
+<div class="read " dir="ltr" lang="en">
+<h2 dir="ltr" style="text-align:left">9 · Texte à lire · Anglais · ≈ 2 min 28 s</h2>
+<div class="legend" dir="ltr"><span><span class="ps">‖</span> pause</span><span><b class="ap">mot</b> à appuyer</span><span>⏱ durée visée du paragraphe</span><span>débit : par rapport à ton débit de base</span></div>
+<div class="para"><div class="pmeta" dir="ltr"><span class="num">01</span><span class="reg">Naturel · présentation</span>
+<span class="chip">⏱ ≈ 10 s</span><span class="chip">débit normal</span></div>
+<div class="cons" dir="ltr">Ta voix de tous les jours, avec un léger sourire. Les phrases affirmatives finissent en descendant. C'est le registre de référence du clone.</div><p>Hi, and welcome. <span class="ps">‖</span> My name is Alaa, and here, we take the time to really <b class="ap">understand</b> things. <b class="ap">Simply</b>. No fluff. <span class="ps">‖</span> Get comfortable, let&#x27;s begin.</p></div><div class="para"><div class="pmeta" dir="ltr"><span class="num">02</span><span class="reg">Conteur · histoire</span>
+<span class="chip">⏱ ≈ 17 s</span><span class="chip">débit −10 %</span></div>
+<div class="cons" dir="ltr">Un peu plus lent, voix posée. Ralentis sur « …et attendait », laisse un vrai suspense, puis baisse le ton sur la dernière phrase.</div><p>Once upon a time, there was a small village, hidden between two mountains. <span class="ps">‖</span> Every morning, an old man opened his shop, waved at the children… and <b class="ap">waited</b>. Nobody really knew for what. <span class="ps">‖</span> Until the day a <b class="ap">letter</b> arrived.</p></div><div class="para"><div class="pmeta" dir="ltr"><span class="num">03</span><span class="reg">Pédagogue · explication</span>
+<span class="chip">⏱ ≈ 20 s</span><span class="chip">débit normal</span></div>
+<div class="cons" dir="ltr">Clair, bien articulé. Monte légèrement sur la question d'ouverture et appuie sur les mots-clés, comme pour un ami qui découvre le sujet.</div><p>So, how does it work? <span class="ps">‖</span> An artificial intelligence is a program that learns from <b class="ap">examples</b>. We show it millions of texts, images or sounds, and it spots patterns. <span class="ps">‖</span> The prompt is simply the <b class="ap">instruction</b> we give it. Nothing <b class="ap">magical</b>: statistics, a lot of computing, and a bit of cloud.</p></div><div class="para"><div class="pmeta" dir="ltr"><span class="num">04</span><span class="reg">Énergique · accroche</span>
+<span class="chip">⏱ ≈ 6 s</span><span class="chip">débit +15 %</span></div>
+<div class="cons" dir="ltr">Attaque nette sur le premier mot, phrases courtes et détachées, montée sur la fin. Énergie dans le souffle, pas dans le volume : tu ne cries jamais.</div><p><b class="ap">Stop</b>! <span class="ps">‖</span> Think you&#x27;re <b class="ap">safe</b>? Watch closely. Thirty seconds. One question. And the answer will <b class="ap">surprise</b> you!</p></div><div class="para"><div class="pmeta" dir="ltr"><span class="num">05</span><span class="reg">Précis · chiffres et dates</span>
+<span class="chip">⏱ ≈ 18 s</span><span class="chip">débit −15 %</span></div>
+<div class="cons" dir="ltr">Lent et articulé. Chaque nombre est isolé par sa pause. Ton neutre et sûr, comme un présentateur qui donne un score.</div><p>A few landmarks. <span class="ps">‖</span> July fourteenth, seventeen eighty-nine. <span class="ps">‖</span> Twenty twenty-six. <span class="ps">‖</span> Three point five percent. <span class="ps">‖</span> One thousand two hundred and fifty euros. <span class="ps">‖</span> Ten thirty, seventy miles per hour, and twenty-four seven.</p></div><div class="para"><div class="pmeta" dir="ltr"><span class="num">06</span><span class="reg">Doux · calme</span>
+<span class="chip">⏱ ≈ 15 s</span><span class="chip">débit −20 %</span></div>
+<div class="cons" dir="ltr">Environ 20 % plus lent, volume un peu plus bas mais jamais chuchoté. Voix souriante et finales très descendantes. Registre Sakina Kids.</div><p>Now, let&#x27;s breathe <b class="ap">slowly</b>. <span class="ps">‖</span> Close your eyes. The moon is full, the sky is quiet, and everyone is resting. <span class="ps">‖</span> Good <b class="ap">night</b>, sweetheart. Tomorrow is a new day.</p></div><div class="para"><div class="pmeta" dir="ltr"><span class="num">07</span><span class="reg">Sérieux · information</span>
+<span class="chip">⏱ ≈ 11 s</span><span class="chip">débit −5 %</span></div>
+<div class="cons" dir="ltr">Ton stable, sans sourire, débit régulier. Inspire confiance : pas de dramatisation.</div><p>One important point. <span class="ps">‖</span> The information presented here has been <b class="ap">checked</b> against public sources. If a mistake slipped through, we&#x27;ll fix it, and we&#x27;ll say so <b class="ap">clearly</b>.</p></div><div class="para"><div class="pmeta" dir="ltr"><span class="num">08</span><span class="reg">Curieux · question</span>
+<span class="chip">⏱ ≈ 12 s</span><span class="chip">débit normal</span></div>
+<div class="cons" dir="ltr">De vraies questions, avec une montée franche en fin de phrase. Le dernier mot (« Franchement… ») est pensif, en suspens.</div><p>And <b class="ap">you</b>, what do you think? <span class="ps">‖</span> Would you have done the <b class="ap">same</b>? Or would you have stopped before the end? <span class="ps">‖</span> Honestly… I&#x27;m <b class="ap">still</b> asking myself that question.</p></div><div class="para"><div class="pmeta" dir="ltr"><span class="num">09</span><span class="reg">Familier · conversation</span>
+<span class="chip">⏱ ≈ 10 s</span><span class="chip">débit +5 %</span></div>
+<div class="cons" dir="ltr">Relâché, comme au téléphone avec un ami. Un petit rire est permis sur « vraiment raté ». Rythme parlé, pas lu.</div><p>Okay. <span class="ps">‖</span> I&#x27;ll be honest with you: the first time, I <b class="ap">completely</b> failed. Like, <b class="ap">really</b> failed! <span class="ps">‖</span> Anyway. We tried again, and this time, it <b class="ap">worked</b>.</p></div><div class="para"><div class="pmeta" dir="ltr"><span class="num">10</span><span class="reg">Surpris · émotion</span>
+<span class="chip">⏱ ≈ 5 s</span><span class="chip">débit normal</span></div>
+<div class="cons" dir="ltr">Premier mot suspendu, puis accélération. Le dernier mot est détaché, avec un vrai étonnement, sans surjouer.</div><p>Wait… <span class="ps">‖</span> that&#x27;s <b class="ap">impossible</b>. All of that, in a <b class="ap">single night</b>? <span class="ps">‖</span> Unbelievable.</p></div><div class="para"><div class="pmeta" dir="ltr"><span class="num">11</span><span class="reg">Grave · tension</span>
+<span class="chip">⏱ ≈ 7 s</span><span class="chip">débit −15 %</span></div>
+<div class="cons" dir="ltr">Plus lent et plus bas. Allonge les pauses (environ 1 s) entre les phrases courtes. Le dernier mot presque murmuré, mais audible.</div><p>And then, without warning, <b class="ap">everything</b> stopped. <span class="ps">‖</span> No light. No sound. <span class="ps">‖</span> Just <b class="ap">silence</b>.</p></div><div class="para"><div class="pmeta" dir="ltr"><span class="num">12</span><span class="reg">Convaincant · appel à l'action</span>
+<span class="chip">⏱ ≈ 10 s</span><span class="chip">débit +5 %</span></div>
+<div class="cons" dir="ltr">Direct, comme si tu regardais la caméra. Appuie sur les verbes d'action. Sourire sur le dernier mot.</div><p>If this video taught you something, <b class="ap">subscribe</b> and hit the bell. <span class="ps">‖</span> <b class="ap">Share</b> it with someone who needs it. It helps me a lot, and it&#x27;s <b class="ap">free</b>.</p></div><div class="para"><div class="pmeta" dir="ltr"><span class="num">13</span><span class="reg">Chaleureux · conclusion</span>
+<span class="chip">⏱ ≈ 6 s</span><span class="chip">débit −5 %</span></div>
+<div class="cons" dir="ltr">Lent, sourire marqué, ton reconnaissant. Termine en descendant doucement.</div><p>Thanks for staying until the <b class="ap">end</b>. <span class="ps">‖</span> Take care, and see you very <b class="ap">soon</b>.</p></div>
+<div class="sign" dir="ltr">✔ Fin de la lecture. Garde 3 s de silence avant d'arrêter l'enregistrement.</div>
+</div>
 </body></html>
