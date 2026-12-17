@@ -1,0 +1,28 @@
+
+:root{color-scheme:dark;--bg:#0B0B0C;--panel:#161617;--paper:#F2F0EA;--y:#FFD400;--r:#E5322D;--dim:#9A9A94}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--paper);font:16px/1.55 'Inter Tight',Helvetica,Arial,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:980px;margin:0 auto}
+header.band{border-bottom:1px solid #ffffff1a}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;background:var(--y);color:var(--bg);font:400 28px 'Archivo Black',Impact,sans-serif;box-shadow:5px 5px 0 var(--r)}
+.badge i{font-style:normal;color:var(--r)}
+h1{font:400 clamp(30px,6vw,48px)/1.05 'Archivo Black',Impact,sans-serif;text-transform:uppercase;margin:18px 0 8px}
+.lead{color:var(--dim);max-width:65ch;margin:0}
+.settings{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.settings li{background:var(--panel);border:1px solid #ffffff1f;padding:6px 12px;font:700 14px 'JetBrains Mono',monospace;color:var(--y)}
+ol.steps{margin:14px 0 0;padding-left:20px;color:var(--paper);max-width:70ch}
+ol.steps li{margin:4px 0}
+.shot{background:var(--panel);border:1px solid #ffffff1a;margin-top:18px}
+.shot .top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;padding:16px 18px 6px}
+.shot .id{font:400 30px 'Archivo Black',Impact,sans-serif;color:var(--y)}
+.shot .time{font:700 13px 'JetBrains Mono',monospace;color:var(--dim)}
+.shot .line{flex-basis:100%;font-weight:700;font-size:17px}
+.shot .fr{padding:0 18px;color:var(--dim);margin:0}
+.shot pre{margin:12px 18px 0;padding:14px;background:#0B0B0C;border-left:3px solid var(--y);white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.5 'JetBrains Mono',Menlo,monospace;color:var(--paper)}
+.shot .bar{display:flex;align-items:center;gap:12px;padding:12px 18px 16px}
+button{min-height:44px;padding:0 20px;border:0;background:var(--y);color:var(--bg);font:400 17px 'Archivo Black',Impact,sans-serif;text-transform:uppercase;cursor:pointer}
+button:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+button.ok{background:var(--paper)}
+.msg{font:700 13px 'JetBrains Mono',monospace;color:var(--dim)}
+footer.band{color:var(--dim);font-size:14px}
+@media print{body{background:#fff;color:#000}.shot{break-inside:avoid;background:#fff;border:1px solid #999}.shot pre{background:#f4f4f4;color:#000}.bar,.badge{display:none}.shot .id{color:#000}}
