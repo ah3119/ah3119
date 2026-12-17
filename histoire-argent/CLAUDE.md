@@ -18,6 +18,7 @@ Tu travailles sur la chaîne Fortunes & Ruines (histoire financière racontée c
 - Logo : pastille jaune « F&R », esperluette rouge, ombre rouge décalée (`src/Logo.tsx`).
 - Signatures : ruban jaune et noir, documents scellés, compteur qui frappe, **un seul tampon rouge par épisode** (vérifié par les tests).
 - Pas de faux visages : les personnes sont des silhouettes anonymes sur toise.
+- **Vidéo IA (décision d'Alaa, 17/12)** : les plans d'ambiance peuvent être générés dans Google Flow (Veo), avec les prompts de `flow/`. Conditions : aucun visage reconnaissable, aucun texte généré dans l'image (textes, chiffres et sources ajoutés au montage), étiquette « contenu IA » à la publication. Les clips vont dans `public/flow/<épisode>/f01.mp4`…
 - Toutes les valeurs viennent de `config/theme.json`. Ne jamais coder une couleur en dur ailleurs.
 - Catalogue des épisodes : `content/BACKLOG.md`.
 
