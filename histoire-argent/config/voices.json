@@ -1,9 +1,15 @@
 {
   "narrator": {
+    "name": "Voix-Universelle-FR",
+    "voiceId": "Sen7XkDKf8BX2XR9qE3g",
+    "type": "instant_clone",
+    "note": "Clone polyvalent de la voix d'Alaa, enregistré et validé le 17/12/2026 (voir voix-universelle/). Remplace Sakina-Kids-FR-IVC depuis le 17/12/2026."
+  },
+  "narratorPrevious": {
     "name": "Sakina-Kids-FR-IVC",
     "voiceId": "LRnruiHfyadbJQKy1AZn",
     "type": "instant_clone",
-    "note": "Voix d'Alaa, validée le 19/11/2026. Fonctionne depuis le passage à une offre payante (19/11) : narration du pilote générée avec eleven_multilingual_v2."
+    "note": "Ancienne voix du narrateur (jusqu'au 17/12/2026). Conservée pour régénérer à l'identique une scène d'un épisode déjà produit : VOICE=previous."
   },
   "narratorPro": {
     "name": "Sakina-Kids-FR-PVC-V1",
@@ -13,5 +19,10 @@
   },
   "model": "eleven_multilingual_v2",
   "outputFormat": "mp3_44100_128",
-  "settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": true}
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.15,
+    "use_speaker_boost": true
+  }
 }

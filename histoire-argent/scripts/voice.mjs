@@ -12,7 +12,7 @@ if (fs.existsSync(envPath)) for (const line of fs.readFileSync(envPath, 'utf8').
 }
 const KEY = process.env.ELEVENLABS_API_KEY;
 const V = readJson('config/voices.json');
-const voice = process.env.VOICE === 'pro' ? V.narratorPro : V.narrator;
+const voice = process.env.VOICE === 'pro' ? V.narratorPro : process.env.VOICE === 'previous' ? V.narratorPrevious : V.narrator;
 const API = 'https://api.elevenlabs.io/v1';
 const [mode, ...rest] = process.argv.slice(2);
 if (!KEY) { console.error('ELEVENLABS_API_KEY manquante : copier .env.example en .env et y mettre la clé.'); process.exit(1); }

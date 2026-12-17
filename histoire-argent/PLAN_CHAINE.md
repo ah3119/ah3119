@@ -13,7 +13,7 @@ Légende : ✅ établi (source officielle) · ⚠️ probable ou source secondai
 | Nom | **Fortunes & Ruines** (v3, 19/11) | Tient 60 épisodes et plus, couvre bulles, arnaques et empires, cohérent avec la ligne halal. |
 | Handle | `@FortunesEtRuines`, sinon `@FortunesRuines`, sinon `@FetR.dossiers` (⚠️ disponibilité à vérifier) | Le même handle sur YouTube, TikTok et Instagram. |
 | Langue | **Français d'abord**, anglais en piste audio doublée à partir du 4e mois | Il faut d'abord valider le format sur un seul marché, puis viser le RPM américain. |
-| Voix | **`Sakina-Kids-FR-IVC` (`LRnruiHfyadbJQKy1AZn`)**, la voix d'Alaa, validée le 19/11. La même voix que Sakina Kids. | Débloqué le 19/11 grâce au passage à une offre payante : la narration du pilote est générée. Le clone professionnel `Sakina-Kids-FR-PVC-V1` ⚠️ demande l'offre Creator. |
+| Voix | **`Voix-Universelle-FR` (`Sen7XkDKf8BX2XR9qE3g`)**, la voix d'Alaa, clone polyvalent validé le 17/12 (remplace `Sakina-Kids-FR-IVC`, gardé sous `narratorPrevious`). | Débloqué le 19/11 grâce au passage à une offre payante : la narration du pilote est générée. Le clone professionnel `Sakina-Kids-FR-PVC-V1` ⚠️ demande l'offre Creator. |
 | Cadence | 1 vidéo longue (7–10 min) et 3 Shorts par semaine | Plafond fixé dans le récap pour ne pas cannibaliser Sakina. |
 | Plateformes | YouTube (long + Shorts) en principal ; TikTok et Instagram Reels reçoivent les mêmes 9:16 | Une seule production, trois diffusions. |
 | Publicité payante | **Aucune pendant 90 jours** | Payer pour des vues avant d'avoir validé la rétention brûle du cash et pollue les signaux de l'algorithme. |

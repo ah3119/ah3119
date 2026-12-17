@@ -24,7 +24,7 @@ npm run assets           # avatar, bannière, miniature dans public/brand/
 Dans un conteneur Linux sans Chrome, définir d'abord `REMOTION_BROWSER=/chemin/vers/chromium`.
 
 ## 4. Voix (payant : seulement après accord)
-1. Avoir au moins l'offre ElevenLabs **Starter** (c'est le cas depuis le 19/11 : le clone `Sakina-Kids-FR-IVC` fonctionne).
+1. Avoir au moins l'offre ElevenLabs **Starter** (c'est le cas depuis le 19/11 : le clone `Voix-Universelle-FR` est la voix du narrateur depuis le 17/12 ; `VOICE=previous` régénère avec l'ancienne voix).
 2. Copier `.env.example` en `.env`, puis y coller la clé API. Le fichier `.env` n'est jamais commité.
 3. `npm run voice:check` : vérifie l'offre et la voix, sans rien dépenser.
 4. `npm run voice:one` : génère la scène 1 seulement. Écouter le résultat.
