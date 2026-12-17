@@ -1,16 +1,53 @@
 {
   "note": "Clones instantanés polyvalents de la voix d'Alaa, créés le 17/12/2026 (séance unique, TONOR TD520, 48 kHz, MP3 320 kbps). Échantillons : prise principale + reprise du paragraphe chiffres.",
   "voices": {
-    "FR": {"name": "Voix-Universelle-FR", "voiceId": "Sen7XkDKf8BX2XR9qE3g", "type": "instant_clone"},
-    "EN": {"name": "Voix-Universelle-EN", "voiceId": "VVycDOdNFhEYmU68JiZo", "type": "instant_clone"},
-    "AR": {"name": "Voix-Universelle-AR", "voiceId": "R779X7gz8kuun1gZRuNd", "type": "instant_clone"}
+    "FR": {
+      "name": "Voix-Universelle-FR",
+      "voiceId": "Sen7XkDKf8BX2XR9qE3g",
+      "type": "instant_clone"
+    },
+    "EN": {
+      "name": "Voix-Universelle-EN",
+      "voiceId": "VVycDOdNFhEYmU68JiZo",
+      "type": "instant_clone"
+    },
+    "AR": {
+      "name": "Voix-Universelle-AR",
+      "voiceId": "R779X7gz8kuun1gZRuNd",
+      "type": "instant_clone"
+    }
   },
   "model": "eleven_multilingual_v2",
   "presets": {
-    "narration":  {"stability": 0.50, "similarity_boost": 0.80, "style": 0.15, "speed": 1.00, "use_speaker_boost": true},
-    "short":      {"stability": 0.38, "similarity_boost": 0.80, "style": 0.35, "speed": 1.07, "use_speaker_boost": true},
-    "pedagogie":  {"stability": 0.58, "similarity_boost": 0.80, "style": 0.10, "speed": 1.00, "use_speaker_boost": true},
-    "enfants":    {"stability": 0.68, "similarity_boost": 0.80, "style": 0.08, "speed": 0.92, "use_speaker_boost": true}
+    "narration": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "style": 0.15,
+      "speed": 1.0,
+      "use_speaker_boost": true
+    },
+    "short": {
+      "stability": 0.38,
+      "similarity_boost": 0.8,
+      "style": 0.35,
+      "speed": 1.07,
+      "use_speaker_boost": true
+    },
+    "pedagogie": {
+      "stability": 0.58,
+      "similarity_boost": 0.8,
+      "style": 0.1,
+      "speed": 1.0,
+      "use_speaker_boost": true
+    },
+    "enfants": {
+      "stability": 0.68,
+      "similarity_boost": 0.8,
+      "style": 0.08,
+      "speed": 0.92,
+      "use_speaker_boost": true
+    }
   },
-  "presets_status": "Points de départ non validés : à confirmer par le test d'écoute."
+  "presets_status": "Points de départ. Leur application via le connecteur n'a pas pu être confirmée ; via l'API (scripts/voice.mjs), voice_settings est bien transmis.",
+  "validation": "17/12/2026 : test de 14 extraits (4 usages × 3 langues + test croisé) jugé excellent à l'écoute par Alaa. Clones validés pour la production."
 }
