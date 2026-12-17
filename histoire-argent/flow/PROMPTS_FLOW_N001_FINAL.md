@@ -1,6 +1,6 @@
 # Fortunes & Ruines · Dossier N°001 · Prompts Flow, version finale v2
 
-Fusion du 17/12/2026 : la base technique corrigée de ChatGPT, F05 et F06 de ChatGPT, et les plans réalistes forts de Claude.
+Fusion finale du 17/12/2026 : base technique corrigée de ChatGPT, F03, F05, F06, F08 et F09 de ChatGPT (ils collent à la voix), F02, F04 et F07 de Claude, et la consigne anti-texte sur chaque plan.
 **Leçon du test** : Veo recopie à l'écran les mots du prompt (codes couleur, noms). Les prompts ne contiennent donc **aucun mot qu'on ne veut pas voir écrit**, et tout papier reste flou et illisible.
 
 ### F01 · 0:00–0:03,8 · « À Paris, cette action vaut cinq cents livres. »
@@ -16,9 +16,9 @@ Use Veo 3.1 Lite, 8 seconds. Generate this shot only, one vertical 9:16 clip. Re
 ```
 
 ### F03 · 0:08,2–0:12,7 · « Derrière cette hausse, John Law. Un Écossais autrefois condamné à mort. »
-*Une silhouette de dos dans une ruelle brumeuse, une épée au sol.*
+*Le document de la sentence, sous une lanterne (choix ChatGPT).*
 ```
-Use Veo 3.1 Lite, 8 seconds. Generate this shot only, one vertical 9:16 clip. Realistic early-1700s historical documentary: dark wood, ivory paper, warm candlelight, deep shadows, subtle film grain. Match the light and texture of the attached reference still. One simple action, then a steady hold. Keep the lower quarter and the right edge free of important details. No letters, numbers, names, logos, visible faces, modern items or graphic overlays. Silent, no music. Night, a foggy cobblestone alley lit by one distant lantern. A lone man in a long dark coat and tricorn hat is seen strictly from behind, walking slowly away into the fog. A dropped rapier lies on the wet stones in the foreground. Cold blue moonlight with a warm rim light. Static camera, the man fades into the fog, then hold.
+Use Veo 3.1 Lite, 8 seconds. Generate this shot only, one vertical 9:16 clip. Realistic early-1700s historical documentary: dark wood, ivory paper, warm candlelight, deep shadows, subtle film grain. Match the light and texture of the attached reference still. One simple action, then a steady hold. Keep the lower quarter and the right edge free of important details. Any paper shows only faint illegible ink marks and stays slightly out of focus, so nothing on screen can be read. No letters, numbers, names, logos, visible faces, modern items or graphic overlays. Silent, no music. A reconstructed court sheet glides across dark wood and stops beneath a shaded lantern. A dark wax seal and a simple engraved border mark it as a legal document. Frame the paper slightly from above, keep its middle plain and empty, then hold.
 ```
 
 ### F04 · 0:12,7–0:17,2 · « En janvier 1720, il prend la tête des finances du royaume. »
@@ -46,19 +46,19 @@ Use Veo 3.1 Lite, 8 seconds. Generate this shot only, one vertical 9:16 clip. Re
 ```
 
 ### F08 · 0:29,9–0:35,1 · « Un édit prévoit de réduire la valeur des billets et des actions. »
-*Une affiche officielle clouée au mur la nuit, la foule s'approche de dos.*
+*L'édit à plat, caméra fixe, zone vide pour le tampon KRACH (choix ChatGPT).*
 ```
-Use Veo 3.1 Lite, 8 seconds. Generate this shot only, one vertical 9:16 clip. Realistic early-1700s historical documentary: dark wood, ivory paper, warm candlelight, deep shadows, subtle film grain. Match the light and texture of the attached reference still. One simple action, then a steady hold. Keep the lower quarter and the right edge free of important details. Any paper shows only faint illegible ink marks and stays slightly out of focus, so nothing on screen can be read. No letters, numbers, names, logos, visible faces, modern items or graphic overlays. Silent, no music. Night, a stone wall lit by torches. A gloved hand nails a large ivory poster to the wall, then a tense crowd in early-1700s clothing, seen strictly from behind, presses toward it. Slightly handheld camera, then hold on the poster in the upper middle of the frame.
+Use Veo 3.1 Lite, 8 seconds. Generate this shot only, one vertical 9:16 clip. Realistic early-1700s historical documentary: dark wood, ivory paper, warm candlelight, deep shadows, subtle film grain. Match the light and texture of the attached reference still. One simple action, then a steady hold. Keep the lower quarter and the right edge free of important details. Any paper shows only faint illegible ink marks and stays slightly out of focus, so nothing on screen can be read. No letters, numbers, names, logos, visible faces, modern items or graphic overlays. Silent, no music. An ivory decree slides onto a dark wooden desk and settles within the first second. Fixed, nearly overhead view. Keep the lower half of the paper flat, plain and evenly lit. Hold this exact framing completely still until the end.
 ```
 
 ### F09 · 0:35,1–0:39,4 · « Le texte est retiré six jours plus tard. La méfiance demeure. »
-*Des billets brûlent dans une cheminée, braises au ralenti.*
+*Un second document recouvre l'édit : le retrait (choix ChatGPT).*
 ```
-Use Veo 3.1 Lite, 8 seconds. Generate this shot only, one vertical 9:16 clip. Realistic early-1700s historical documentary: dark wood, ivory paper, warm candlelight, deep shadows, subtle film grain. Match the light and texture of the attached reference still. One simple action, then a steady hold. Keep the lower quarter and the right edge free of important details. Any paper shows only faint illegible ink marks, so nothing on screen can be read. No letters, numbers, names, logos, visible faces, modern items or graphic overlays. Silent, no music. Extreme close-up of plain ivory paper notes curling and burning in a stone fireplace, edges glowing orange, embers rising slowly. Pitch black surroundings, light only from the flames. Static camera, then hold.
+Use Veo 3.1 Lite, 8 seconds. Generate this shot only, one vertical 9:16 clip. Realistic early-1700s historical documentary: dark wood, ivory paper, warm candlelight, deep shadows, subtle film grain. Match the light and texture of the attached reference still. One simple action, then a steady hold. Keep the lower quarter and the right edge free of important details. Any paper shows only faint illegible ink marks and stays slightly out of focus, so nothing on screen can be read. No letters, numbers, names, logos, visible faces, modern items or graphic overlays. Silent, no music. Same wooden desk, same fixed overhead angle and warm light as the previous decree shot. A new ivory sheet slides in and partially covers the old one, including its lower half. The new paper comes to rest with a plain empty area, then hold.
 ```
 
 ### F10 · 0:39,4–0:44,6 · « Un État peut retirer un édit. La confiance ne se décrète pas. »
-*Facultatif : un comptoir désert à la bougie, fond du carton de fin.*
+*Facultatif, à ne pas générer : le carton de fin est fait au montage.*
 ```
 Use Veo 3.1 Lite, 8 seconds. Generate this shot only, one vertical 9:16 clip. Realistic early-1700s historical documentary: dark wood, ivory paper, warm candlelight, deep shadows, subtle film grain. Match the light and texture of the attached reference still. One simple action, then a steady hold. Keep the lower quarter and the right edge free of important details. Any paper shows only faint illegible ink marks and stays slightly out of focus, so nothing on screen can be read. No letters, numbers, names, logos, visible faces, modern items or graphic overlays. Silent, no music. A deserted wooden bank counter at dawn, one closed dark ledger, a few scattered plain sheets on the floor, a single candle burning low. The centre of the frame stays quiet and dark. Locked-off camera, a draft lifts one sheet, then still hold.
 ```
