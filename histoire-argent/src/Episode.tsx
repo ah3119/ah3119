@@ -61,7 +61,7 @@ export const EpisodeVideo: React.FC<{episode: Ep; subtitles?: boolean}> = ({epis
                   <Audio src={staticFile(`sfx/${x.name}.mp3`)} volume={x.volume ?? 0.6} />
                 </Sequence>
               ))}
-              <Frame serial={episode.serial} sources={sc.sources}>
+              <Frame serial={episode.serial} sources={sc.sources} clip={sc.clip}>
                 <Visual scene={sc} serial={episode.serial} />
               </Frame>
               {sc.stamp && <Stamp text={sc.stamp} delay={sc.stampAt === undefined ? stampDelay(sc.visual, frames) : Math.round(sc.stampAt * FPS)}

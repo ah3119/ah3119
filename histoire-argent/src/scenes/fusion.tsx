@@ -29,12 +29,12 @@ export const Certificate: React.FC<{kind: string; value?: string; width: number}
   </svg>
 );
 
-export const ActionPrice: React.FC<{date: string; value: string; approximate?: boolean; press?: boolean; crowd?: boolean}> =
-({date, value, approximate, press, crowd}) => {
+export const ActionPrice: React.FC<{date: string; value: string; approximate?: boolean; press?: boolean; crowd?: boolean; bare?: boolean}> =
+({date, value, approximate, press, crowd, bare}) => {
   const f = useCurrentFrame();
   const hit = spring({frame: f - 2, fps: 30, config: {damping: 8, stiffness: 240}});
   return <AbsoluteFill>
-    {press && <div style={{position: 'absolute', inset: 0, transform: 'translateY(180px) scale(.9)'}}>
+    {press && !bare && <div style={{position: 'absolute', inset: 0, transform: 'translateY(180px) scale(.9)'}}>
       <Press title=""/>
     </div>}
     {crowd && <div style={{position: 'absolute', inset: 0, opacity: .8, transform: 'translateY(300px)'}}>
@@ -46,7 +46,7 @@ export const ActionPrice: React.FC<{date: string; value: string; approximate?: b
         textShadow: `0 10px 40px ${C.bg}`, marginTop: 10, transform: `scale(${1.35 - .35 * hit})`}}>{value}</div>
       <div style={{...label, fontSize: 31, color: C.paper, marginTop: 11}}>{approximate ? 'Près de ce prix · en livres' : 'Livres · une action'}</div>
     </div>
-    {!crowd && <div style={{position: 'absolute', left: press ? 330 : 171, top: press ? 1180 : 752, zIndex: 4, transform: `translateY(${(1-advance(f))*115}px) rotate(-7deg)`}}>
+    {!crowd && !bare && <div style={{position: 'absolute', left: press ? 330 : 171, top: press ? 1180 : 752, zIndex: 4, transform: `translateY(${(1-advance(f))*115}px) rotate(-7deg)`}}>
       <Certificate kind="Titre d’action" width={press ? 470 : 665}/>
     </div>}
   </AbsoluteFill>;

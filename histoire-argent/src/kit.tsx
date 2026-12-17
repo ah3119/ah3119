@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, F, SOURCES} from './brand';
 
 export const useScale = () => {
@@ -10,14 +10,28 @@ export const fadeIn = (f: number, start = 0, len = 14) =>
   interpolate(f, [start, start + len], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 export const rise = (f: number, start = 0, dist = 24) => (1 - fadeIn(f, start, 18)) * dist;
 
-export const Frame: React.FC<{children: React.ReactNode; serial: string; sources: string[]; align?: 'center' | 'start'}> =
-  ({children, serial, sources, align = 'center'}) => {
+export type Clip = {src: string; start?: number};
+// Plan vidéo Flow en fond : assombri et désaturé pour que la charte (textes, chiffres, tampon) reste lisible par-dessus.
+const ClipLayer: React.FC<{clip: Clip}> = ({clip}) => {
+  const {fps} = useVideoConfig();
+  return (
+    <AbsoluteFill>
+      <OffthreadVideo src={staticFile(clip.src)} muted startFrom={Math.round((clip.start ?? 0) * fps)}
+        style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'saturate(0.8) contrast(1.08) brightness(0.78)'}} />
+      <AbsoluteFill style={{background: `linear-gradient(180deg, ${C.bg}F2 0%, ${C.bg}66 30%, ${C.bg}33 55%, ${C.bg}B3 80%, ${C.bg}F2 100%)`}} />
+    </AbsoluteFill>
+  );
+};
+
+export const Frame: React.FC<{children: React.ReactNode; serial: string; sources: string[]; align?: 'center' | 'start'; clip?: Clip}> =
+  ({children, serial, sources, align = 'center', clip}) => {
   const {s, width, height, vertical} = useScale();
   const f = useCurrentFrame();
   const label = sources.map((k) => SOURCES[k]?.short).filter(Boolean).join(' · ');
   return (
     <AbsoluteFill style={{background: C.bg, color: C.paper, fontFamily: F.body}}>
-      <div style={{position: 'absolute', inset: 0, backgroundImage: `linear-gradient(#ffffff0b 1px, transparent 1px), linear-gradient(90deg, #ffffff0b 1px, transparent 1px)`, backgroundSize: `${90 * s}px ${90 * s}px`, backgroundPosition: `0 ${-(f * 0.5) % (90 * s)}px`}} />
+      {clip && <ClipLayer clip={clip} />}
+      <div style={{position: 'absolute', inset: 0, opacity: clip ? 0.5 : 1, backgroundImage: `linear-gradient(#ffffff0b 1px, transparent 1px), linear-gradient(90deg, #ffffff0b 1px, transparent 1px)`, backgroundSize: `${90 * s}px ${90 * s}px`, backgroundPosition: `0 ${-(f * 0.5) % (90 * s)}px`}} />
       <div style={{position: 'absolute', top: 56 * s, left: 64 * s, fontFamily: F.mono, fontWeight: 800, fontSize: 24 * s, letterSpacing: 4 * s, color: C.gold, textTransform: 'uppercase', zIndex: 6}}>
         Dossier N°{serial} · Fortunes &amp; Ruines
       </div>

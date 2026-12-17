@@ -11,13 +11,13 @@ export type Visual =
   | {type: 'crowd'; kicker?: string; title: string; ticker: string}
   | {type: 'ticker'; values: number[]; unit: string; label: string; note?: string}
   | {type: 'doc'; kicker: string; lines: string[]; seal?: string; redLine?: number}
-  | {type: 'action-price'; date: string; value: string; approximate?: boolean; press?: boolean; crowd?: boolean}
+  | {type: 'action-price'; date: string; value: string; approximate?: boolean; press?: boolean; crowd?: boolean; bare?: boolean}
   | {type: 'transaction'; kicker: string; from: string; to: string; document: string}
   | {type: 'machine'; nodes: string[]; center: string}
   | {type: 'gold'; title: string; drain?: boolean}
   | {type: 'burn'; title: string; kicker?: string}
   | {type: 'outro'; lines: string[]; cta: string};
 export type Sfx = {name: string; at?: number; volume?: number; dur?: number};
-export type Scene = {id: string; text: string; sources: string[]; visual: Visual; stamp?: string; stampAt?: number; audio?: boolean; audioSec?: number; previewSec?: number; sfx?: Sfx[]};
+export type Scene = {clip?: {src: string; start?: number}; id: string; text: string; sources: string[]; visual: Visual; stamp?: string; stampAt?: number; audio?: boolean; audioSec?: number; previewSec?: number; sfx?: Sfx[]};
 export type Episode = {id: string; serial: string; format: 'long' | 'short'; status: string; title: string;
   thumbnail?: {place: string; name: string; big: string; stamp?: string; sub?: string; kicker?: string}; wordsPerSecond?: number; audioDir?: string; transitionSfx?: string; bed?: {name: string; volume: number}; scenes: Scene[]};

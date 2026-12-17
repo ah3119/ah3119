@@ -25,7 +25,8 @@
         "type": "action-price",
         "date": "Paris · mai 1719",
         "value": "500",
-        "press": true
+        "press": true,
+        "bare": true
       },
       "sfx": [
         {
@@ -33,7 +34,11 @@
           "volume": 0.42,
           "dur": 2.4
         }
-      ]
+      ],
+      "clip": {
+        "src": "flow/ep01/F01.mp4",
+        "start": 1.2
+      }
     },
     {
       "id": "f02",
