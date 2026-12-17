@@ -1,1 +1,5 @@
 livrables/
+
+# Extraits audio des tests de voix (voix clonée : ne pas publier)
+voix-universelle/test-*/
+*.mp3
